@@ -6,10 +6,10 @@
 <title>drain - Portfolio</title>
 <meta name="description" content="drain — проекты и заметки разработчика.">
 <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-<link rel="stylesheet" href="style.min.css?v=64e2ad78b801">
+<link rel="stylesheet" href="style.min.css?v=93fb34afb4f4">
 <script>(()=>{try{localStorage.getItem("drain.arcade.theme")==="light"&&(document.documentElement.dataset.theme="light")}catch{}})();</script>
-<script src="app.min.js?v=64e2ad78b801" defer></script>
-<script src="assets/scene.min.js?v=64e2ad78b801" defer></script>
+<script src="app.min.js?v=93fb34afb4f4" defer></script>
+<script src="assets/scene.min.js?v=93fb34afb4f4" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -22,14 +22,12 @@
 <symbol id="replace" viewBox="0 0 12 12"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M1 1h8v1h2v2h1v3h-1v2H9v1H4v2H2v-1H1v-1H0V8h1V7h1V6h2v2h5V7h1V4H9V3H1Z"/></symbol>
 <symbol id="play" viewBox="0 0 12 12"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M2 0h2v1h2v1h1v1h2v1h1v1h2v2h-2v1H9v1H7v1H6v1H4v1H2Z"/></symbol>
 <symbol id="caret" viewBox="0 0 12 12"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M0 3h2v1h2v1h1v1h2V5h1V4h2V3h2v2h-1v1H9v1H8v1H7v1H5V8H4V7H3V6H1V5H0Z"/></symbol>
-<symbol id="github" viewBox="0 0 12 12"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M3 0h6v1h1v1h1v1h1v6h-1v1h-1v1H8V8h1V7h1V3H9v1H8v1H4V4H3V3H2v4h1v1h1v1H2V8H1v1h1v1h2v1H2v-1H1V9H0V3h1V2h1V1h1Z"/></symbol>
 </svg>
 <div class="backdrop" aria-hidden="true">
-<div class="night"><div class="meteor"></div></div>
 <div class="skyline"><canvas></canvas><canvas></canvas><canvas></canvas></div>
 </div>
 <header class="frame masthead">
-<a class="brand" href="#top"><img src="assets/logo.svg?v=64e2ad78b801" width="104" height="50" alt="drain"></a>
+<a class="brand" href="#top"><img src="assets/logo.svg?v=93fb34afb4f4" width="104" height="50" alt="drain"></a>
 <nav id="nav" aria-label="Навигация" data-aria="nav">
 <a class="active" href="#top" data-i18n="home">Главная</a>
 <a href="#projects" data-i18n="projects">Проекты</a>
@@ -62,8 +60,7 @@
 <main class="frame">
 <div class="stage">
 <div class="model-box" data-hint="Потяните, чтобы повернуть">
-<div class="sparkles" aria-hidden="true"></div>
-<img src="assets/still.png?v=64e2ad78b801" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
+<img src="assets/still.png?v=93fb34afb4f4" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
 <canvas id="model" tabindex="-1" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
 <div id="speech" aria-hidden="true" hidden>
 <div class="bubble">
@@ -79,20 +76,19 @@
 </div>
 <section class="hero inset">
 <div class="intro">
-<div class="lives" aria-hidden="true"><i></i><i></i><i></i></div>
-<h1><span class="sr">drain</span><svg class="wordmark" aria-hidden="true" viewBox="0 0 57 16" shape-rendering="crispEdges"><defs><path id="lettering" fill-rule="evenodd" d="M7 1h3v12H8v-1H7v1H2v-1H1v-1H0V6h1V5h1V4h4v1h1zM4 6v1H3v3h1v1h2v-1h1V7H6V6Z M12 4h3v2h1V5h1V4h3v3h-4v1h-1v5h-3Z M23 4h6v1h1v1h1v7h-3v-1h-1v1h-5v-1h-1V9h1V8h1V7h5V6h-6V5h1Z M25 9v1h-1v1h3v-1h1V9Z M33 5h3v8h-3Z M38 4h3v1h1V4h4v1h1v1h1v7h-3V7h-1V6h-2v1h-1v6h-3Z"/><linearGradient id="tint" x2="0" y2="1"><stop stop-color="var(--title)"/><stop offset=".58" stop-color="var(--title)"/><stop offset=".58" stop-color="var(--mid)"/><stop offset=".83" stop-color="var(--mid)"/><stop offset=".83" stop-color="var(--low)"/></linearGradient></defs><use href="#lettering" x="1" y="2" fill="var(--deep)"/><use href="#lettering" y="1" fill="var(--edge)"/><use href="#lettering" fill="url(#tint)"/><path d="M33 1h3v3h-3Z" fill="#ac386d"/><path d="M33 0h3v3h-3Z" fill="#ff6695"/><path d="M33 0h1v1h-1Z" fill="#ffcbda"/><g class="cursor"><path d="M50 12h7v2h-7Z" fill="var(--deep)"/><path d="M50 11h7v2h-7Z" fill="var(--accent)"/></g></svg></h1>
-<p class="role"><span aria-hidden="true"><svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><use href="#play"/></svg></span>
+<h1><span class="sr">drain</span><svg class="wordmark" aria-hidden="true" viewBox="0 1 57 12" shape-rendering="crispEdges"><path fill-rule="evenodd" fill="currentColor" d="M7 1h3v12H8v-1H7v1H2v-1H1v-1H0V6h1V5h1V4h4v1h1zM4 6v1H3v3h1v1h2v-1h1V7H6V6Z M12 4h3v2h1V5h1V4h3v3h-4v1h-1v5h-3Z M23 4h6v1h1v1h1v7h-3v-1h-1v1h-5v-1h-1V9h1V8h1V7h5V6h-6V5h1Z M25 9v1h-1v1h3v-1h1V9Z M33 5h3v8h-3Z M38 4h3v1h1V4h4v1h1v1h1v7h-3V7h-1V6h-2v1h-1v6h-3ZM33 1h3v3h-3Z"/><path class="cursor" d="M50 11h7v2h-7Z"/></svg></h1>
+<p class="role">
 <span id="type" data-i18n="role">Разработчик</span>
 </p>
 <p class="tagline" data-i18n="tagline">Гений, миллиардер, плейбой, филантроп.</p>
 <div class="stack">
-<a href="#about" data-skill="0"><b class="js-chip">JS</b>JavaScript</a>
-<a href="#about" data-skill="1"><svg viewBox="0 0 20 20" fill="#ff996d" aria-hidden="true"><path d="M8 0h4v2h2V1h2v3h3v2h-1v2h2v4h-2v2h1v2h-3v3h-2v-1h-2v2H8v-2H6v1H4v-3H1v-2h1v-2H0V8h2V6H1V4h3V1h2v1h2z"/><path d="M6 3h8v2h2v2h1v6h-1v2h-2v2H6v-2H4v-2H3V7h1V5h2z" fill="#231830"/><path d="M5 6h8v1h1v3h-2v1h2v2h1v1h-4v-3H9v2h1v1H5v-1h1V7H5zm4 1v2h2V7z" fill-rule="evenodd"/></svg>Rust</a>
-<a href="#about" data-skill="2"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#79bfff" d="M5 2h2V1h7v1h1v6h-1v1H6v1H4v4H2v-1H1V7h1V6h8V5H5z"/><path fill="#ffdb69" d="M15 18h-2v1H6v-1H5v-6h1v-1h8v-1h2V6h2v1h1v6h-1v1h-8v1h5z"/><path fill="#241b38" d="M7 2h2v2H7zm4 14h2v2h-2z"/></svg>Python</a>
+<a href="#about" data-skill="0">JavaScript</a>
+<a href="#about" data-skill="1">Rust</a>
+<a href="#about" data-skill="2">Python</a>
 </div>
 <div class="hero-links">
 <a class="under" href="#projects"><span data-i18n="projects">Проекты</span><svg class="icon down"><use href="#arrow"/></svg></a>
-<a class="under" data-link="github" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 12 12" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon"><use href="#out"/></svg></a>
+<a class="under" data-link="github" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
 </div>
 </div>
 </section>
@@ -105,7 +101,7 @@
 <img class="sprite" width="48" height="48" alt="" src="assets/paint.svg">
 <span class="description" data-i18n="paintDesc">Редактор пиксельных рисунков с экспортом в PNG</span>
 <span class="name" data-project="1">Проект 1</span>
-<span class="tech js">JavaScript</span>
+<span class="tech">JavaScript</span>
 <span class="year">2026</span>
 <svg class="icon"><use href="#out"/></svg>
 </button>
@@ -113,7 +109,7 @@
 <img class="sprite" width="48" height="48" alt="" src="assets/terminal.svg">
 <span class="description" data-i18n="rustDesc">Счётчик строк, слов и символов в терминале</span>
 <span class="name" data-project="2">Проект 2</span>
-<span class="tech rust">Rust</span>
+<span class="tech">Rust</span>
 <span class="year">2026</span>
 <svg class="icon"><use href="#out"/></svg>
 </button>
@@ -121,7 +117,7 @@
 <img class="sprite" width="48" height="48" alt="" src="assets/kitty.svg">
 <span class="description" data-i18n="catDesc">Кот из символов, который говорит вашими словами</span>
 <span class="name" data-project="3">Проект 3</span>
-<span class="tech python">Python</span>
+<span class="tech">Python</span>
 <span class="year">2026</span>
 <svg class="icon"><use href="#out"/></svg>
 </button>
@@ -129,7 +125,7 @@
 <img class="sprite" width="48" height="48" alt="" src="assets/cat.svg">
 <span class="description">drain · GitHub Pages</span>
 <span class="name" data-project="4">Проект 4</span>
-<span class="tech html">HTML</span>
+<span class="tech">HTML</span>
 <span class="year">2026</span>
 <svg class="icon"><use href="#out"/></svg>
 </a>
@@ -148,14 +144,14 @@
 <p data-i18n="bio2">Работаю с ИИ на каждом этапе разработки. Проверяю идеи, собираю прототипы, ищу ошибки в коде и пишу тесты.</p>
 <div class="mobile-pad"></div>
 <div class="skills">
-<button class="skill" aria-pressed="true">JavaScript</button><button class="skill">Rust</button><button class="skill">Python</button>
-<button class="skill">HTML</button><button class="skill">CSS</button><button class="skill">Git</button>
+<button class="skill" aria-pressed="true">JavaScript</button><button class="skill" aria-pressed="false">Rust</button><button class="skill" aria-pressed="false">Python</button>
+<button class="skill" aria-pressed="false">HTML</button><button class="skill" aria-pressed="false">CSS</button><button class="skill" aria-pressed="false">Git</button>
 </div>
 </div>
 </section>
 </main>
 <footer class="frame">
-<a class="brand" href="#top"><img src="assets/logo.svg?v=64e2ad78b801" width="104" height="50" alt="drain"></a>
+<a class="brand" href="#top"><img src="assets/logo.svg?v=93fb34afb4f4" width="104" height="50" alt="drain"></a>
 <a data-link="github" target="_blank" rel="noopener">GitHub</a>
 <a data-link="telegram" target="_blank" rel="noopener" hidden>Telegram</a>
 <a href="#top"><span data-i18n="top">Наверх</span> <svg class="icon up"><use href="#arrow"/></svg></a>
