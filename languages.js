@@ -77,7 +77,10 @@ window.portfolioLanguages = {
     "running": "Выполняется…",
     "saveCode": "Скачать код",
     "pixelHelp": "Рисуйте на сетке 32 × 32 с помощью pixel(x, y, color).",
-    "local": "В браузере"
+    "local": "В браузере",
+    "calculator": "Калькулятор",
+    "value": "Введите значение",
+    "inputHelp": "Каждый ответ на input() запускает программу заново с предыдущими ответами."
   },
   "en": {
     "language": "English",
@@ -157,7 +160,10 @@ window.portfolioLanguages = {
     "running": "Running…",
     "saveCode": "Download code",
     "pixelHelp": "Draw on a 32 × 32 grid with pixel(x, y, color).",
-    "local": "In the browser"
+    "local": "In the browser",
+    "calculator": "Calculator",
+    "value": "Enter a value",
+    "inputHelp": "Each input() response reruns the program with all answers so far."
   },
   "es": {
     "language": "Español",
@@ -237,7 +243,10 @@ window.portfolioLanguages = {
     "running": "Ejecutando…",
     "saveCode": "Descargar código",
     "pixelHelp": "Dibuja en una cuadrícula de 32 × 32 con pixel(x, y, color).",
-    "local": "En el navegador"
+    "local": "En el navegador",
+    "calculator": "Calculadora",
+    "value": "Introduce un valor",
+    "inputHelp": "Cada respuesta a input() vuelve a ejecutar el programa con todas las respuestas."
   },
   "pt": {
     "language": "Português",
@@ -317,7 +326,10 @@ window.portfolioLanguages = {
     "running": "Executando…",
     "saveCode": "Baixar código",
     "pixelHelp": "Desenhe em uma grade de 32 × 32 com pixel(x, y, color).",
-    "local": "No navegador"
+    "local": "No navegador",
+    "calculator": "Calculadora",
+    "value": "Digite um valor",
+    "inputHelp": "Cada resposta a input() executa o programa de novo com todas as respostas."
   },
   "fr": {
     "language": "Français",
@@ -397,7 +409,10 @@ window.portfolioLanguages = {
     "running": "Exécution en cours…",
     "saveCode": "Télécharger le code",
     "pixelHelp": "Dessinez sur une grille de 32 × 32 avec pixel(x, y, color).",
-    "local": "Dans le navigateur"
+    "local": "Dans le navigateur",
+    "calculator": "Calculatrice",
+    "value": "Saisissez une valeur",
+    "inputHelp": "Chaque réponse à input() relance le programme avec les réponses déjà saisies."
   },
   "de": {
     "language": "Deutsch",
@@ -477,7 +492,10 @@ window.portfolioLanguages = {
     "running": "Wird ausgeführt…",
     "saveCode": "Code herunterladen",
     "pixelHelp": "Zeichne mit pixel(x, y, color) auf einem 32 × 32 großen Raster.",
-    "local": "Im Browser"
+    "local": "Im Browser",
+    "calculator": "Rechner",
+    "value": "Wert eingeben",
+    "inputHelp": "Nach jeder Eingabe mit input() startet das Programm mit allen Antworten neu."
   },
   "it": {
     "language": "Italiano",
@@ -557,7 +575,10 @@ window.portfolioLanguages = {
     "running": "Esecuzione in corso…",
     "saveCode": "Scarica codice",
     "pixelHelp": "Disegna su una griglia 32 × 32 con pixel(x, y, color).",
-    "local": "Nel browser"
+    "local": "Nel browser",
+    "calculator": "Calcolatrice",
+    "value": "Inserisci un valore",
+    "inputHelp": "Ogni risposta a input() riavvia il programma con tutte le risposte."
   },
   "zh": {
     "language": "简体中文",
@@ -637,7 +658,10 @@ window.portfolioLanguages = {
     "running": "正在运行…",
     "saveCode": "下载代码",
     "pixelHelp": "使用 pixel(x, y, color) 在 32 × 32 网格上绘图。",
-    "local": "在浏览器中"
+    "local": "在浏览器中",
+    "calculator": "计算器",
+    "value": "输入值",
+    "inputHelp": "每次响应 input() 时，程序都会使用已输入的全部答案重新运行。"
   },
   "ja": {
     "language": "日本語",
@@ -717,7 +741,10 @@ window.portfolioLanguages = {
     "running": "実行中…",
     "saveCode": "コードをダウンロード",
     "pixelHelp": "pixel(x, y, color) を使って、32 × 32 のグリッドに描画します。",
-    "local": "ブラウザー内"
+    "local": "ブラウザー内",
+    "calculator": "電卓",
+    "value": "値を入力",
+    "inputHelp": "input() への回答ごとに、それまでの回答を使ってプログラムが再実行されます。"
   },
   "ko": {
     "language": "한국어",
@@ -797,7 +824,10 @@ window.portfolioLanguages = {
     "running": "실행 중…",
     "saveCode": "코드 다운로드",
     "pixelHelp": "pixel(x, y, color)를 사용해 32 × 32 격자에 그리세요.",
-    "local": "브라우저에서"
+    "local": "브라우저에서",
+    "calculator": "계산기",
+    "value": "값 입력",
+    "inputHelp": "input()에 답할 때마다 지금까지의 답을 사용해 프로그램을 다시 실행합니다."
   },
   "hi": {
     "language": "हिन्दी",
@@ -877,7 +907,10 @@ window.portfolioLanguages = {
     "running": "चल रहा है…",
     "saveCode": "कोड डाउनलोड करें",
     "pixelHelp": "pixel(x, y, color) से 32 × 32 ग्रिड पर चित्र बनाएँ।",
-    "local": "ब्राउज़र में"
+    "local": "ब्राउज़र में",
+    "calculator": "कैलकुलेटर",
+    "value": "मान दर्ज करें",
+    "inputHelp": "input() के हर जवाब पर प्रोग्राम अब तक के सभी जवाबों के साथ फिर से चलता है।"
   },
   "ar": {
     "language": "العربية",
@@ -957,7 +990,10 @@ window.portfolioLanguages = {
     "running": "جارٍ التنفيذ…",
     "saveCode": "تنزيل الشفرة",
     "pixelHelp": "ارسم على شبكة 32 × 32 باستخدام pixel(x, y, color).",
-    "local": "في المتصفّح"
+    "local": "في المتصفّح",
+    "calculator": "آلة حاسبة",
+    "value": "أدخل قيمة",
+    "inputHelp": "كل إجابة على input() تعيد تشغيل البرنامج باستخدام جميع الإجابات السابقة."
   },
   "id": {
     "language": "Bahasa Indonesia",
@@ -1037,7 +1073,10 @@ window.portfolioLanguages = {
     "running": "Sedang berjalan…",
     "saveCode": "Unduh kode",
     "pixelHelp": "Gambar di kisi 32 × 32 dengan pixel(x, y, color).",
-    "local": "Di peramban"
+    "local": "Di peramban",
+    "calculator": "Kalkulator",
+    "value": "Masukkan nilai",
+    "inputHelp": "Setiap jawaban input() menjalankan ulang program dengan semua jawaban sejauh ini."
   },
   "tr": {
     "language": "Türkçe",
@@ -1117,7 +1156,10 @@ window.portfolioLanguages = {
     "running": "Çalışıyor…",
     "saveCode": "Kodu indir",
     "pixelHelp": "pixel(x, y, color) ile 32 × 32 boyutundaki ızgaraya çizim yapın.",
-    "local": "Tarayıcıda"
+    "local": "Tarayıcıda",
+    "calculator": "Hesap makinesi",
+    "value": "Değer girin",
+    "inputHelp": "Her input() yanıtı programı o ana kadarki tüm yanıtlarla yeniden çalıştırır."
   },
   "uk": {
     "language": "Українська",
@@ -1197,7 +1239,10 @@ window.portfolioLanguages = {
     "running": "Виконується…",
     "saveCode": "Завантажити код",
     "pixelHelp": "Малюйте на сітці 32 × 32 за допомогою pixel(x, y, color).",
-    "local": "У браузері"
+    "local": "У браузері",
+    "calculator": "Калькулятор",
+    "value": "Введіть значення",
+    "inputHelp": "Кожна відповідь на input() запускає програму знову з усіма введеними відповідями."
   },
   "pl": {
     "language": "Polski",
@@ -1277,7 +1322,10 @@ window.portfolioLanguages = {
     "running": "W trakcie wykonywania…",
     "saveCode": "Pobierz kod",
     "pixelHelp": "Rysuj na siatce 32 × 32 za pomocą pixel(x, y, color).",
-    "local": "W przeglądarce"
+    "local": "W przeglądarce",
+    "calculator": "Kalkulator",
+    "value": "Wpisz wartość",
+    "inputHelp": "Po każdej odpowiedzi na input() program uruchamia się ponownie ze wszystkimi odpowiedziami."
   },
   "nl": {
     "language": "Nederlands",
@@ -1357,7 +1405,10 @@ window.portfolioLanguages = {
     "running": "Bezig met uitvoeren…",
     "saveCode": "Code downloaden",
     "pixelHelp": "Teken op een raster van 32 × 32 met pixel(x, y, color).",
-    "local": "In de browser"
+    "local": "In de browser",
+    "calculator": "Rekenmachine",
+    "value": "Voer een waarde in",
+    "inputHelp": "Elk antwoord op input() start het programma opnieuw met alle antwoorden tot nu toe."
   },
   "vi": {
     "language": "Tiếng Việt",
@@ -1437,7 +1488,10 @@ window.portfolioLanguages = {
     "running": "Đang chạy…",
     "saveCode": "Tải mã xuống",
     "pixelHelp": "Vẽ trên lưới 32 × 32 bằng pixel(x, y, color).",
-    "local": "Trong trình duyệt"
+    "local": "Trong trình duyệt",
+    "calculator": "Máy tính",
+    "value": "Nhập giá trị",
+    "inputHelp": "Mỗi câu trả lời cho input() sẽ chạy lại chương trình với tất cả câu trả lời đã nhập."
   },
   "th": {
     "language": "ไทย",
@@ -1517,7 +1571,10 @@ window.portfolioLanguages = {
     "running": "กำลังรัน…",
     "saveCode": "ดาวน์โหลดโค้ด",
     "pixelHelp": "วาดบนตาราง 32 × 32 ด้วย pixel(x, y, color)",
-    "local": "ในเบราว์เซอร์"
+    "local": "ในเบราว์เซอร์",
+    "calculator": "เครื่องคิดเลข",
+    "value": "ป้อนค่า",
+    "inputHelp": "ทุกครั้งที่ตอบ input() โปรแกรมจะทำงานใหม่โดยใช้คำตอบทั้งหมดที่ป้อนไว้"
   },
   "bn": {
     "language": "বাংলা",
@@ -1597,7 +1654,10 @@ window.portfolioLanguages = {
     "running": "চলছে…",
     "saveCode": "কোড ডাউনলোড করুন",
     "pixelHelp": "pixel(x, y, color) দিয়ে ৩২ × ৩২ গ্রিডে আঁকুন।",
-    "local": "ব্রাউজারে"
+    "local": "ব্রাউজারে",
+    "calculator": "ক্যালকুলেটর",
+    "value": "মান লিখুন",
+    "inputHelp": "input() এর প্রতিটি উত্তরে এ পর্যন্ত দেওয়া সব উত্তর নিয়ে প্রোগ্রামটি আবার চলে।"
   },
   "fa": {
     "language": "فارسی",
@@ -1677,7 +1737,10 @@ window.portfolioLanguages = {
     "running": "در حال اجرا…",
     "saveCode": "دانلود کد",
     "pixelHelp": "با pixel(x, y, color) روی شبکهٔ ۳۲ × ۳۲ رسم کنید.",
-    "local": "در مرورگر"
+    "local": "در مرورگر",
+    "calculator": "ماشین حساب",
+    "value": "مقدار را وارد کنید",
+    "inputHelp": "با هر پاسخ به input()، برنامه با همه پاسخ‌ها از ابتدا اجرا می‌شود."
   },
   "he": {
     "language": "עברית",
@@ -1757,7 +1820,10 @@ window.portfolioLanguages = {
     "running": "בתהליך הרצה…",
     "saveCode": "הורדת קוד",
     "pixelHelp": "אפשר לצייר על רשת בגודל 32 × 32 באמצעות pixel(x, y, color).",
-    "local": "בדפדפן"
+    "local": "בדפדפן",
+    "calculator": "מחשבון",
+    "value": "הקלידו ערך",
+    "inputHelp": "כל תשובה ל־input() מפעילה שוב את התוכנית עם כל התשובות שניתנו עד כה."
   },
   "ur": {
     "language": "اردو",
@@ -1837,7 +1903,10 @@ window.portfolioLanguages = {
     "running": "چل رہا ہے…",
     "saveCode": "کوڈ ڈاؤن لوڈ کریں",
     "pixelHelp": "pixel(x, y, color) سے ۳۲ × ۳۲ گرڈ پر ڈرائنگ کریں۔",
-    "local": "براؤزر میں"
+    "local": "براؤزر میں",
+    "calculator": "کیلکولیٹر",
+    "value": "قدر درج کریں",
+    "inputHelp": "ہر input() کے جواب پر پروگرام اب تک کے تمام جوابات کے ساتھ دوبارہ چلتا ہے۔"
   },
   "sv": {
     "language": "Svenska",
@@ -1917,7 +1986,10 @@ window.portfolioLanguages = {
     "running": "Körs…",
     "saveCode": "Ladda ned koden",
     "pixelHelp": "Rita i ett rutnät på 32 × 32 med pixel(x, y, color).",
-    "local": "I webbläsaren"
+    "local": "I webbläsaren",
+    "calculator": "Kalkylator",
+    "value": "Ange ett värde",
+    "inputHelp": "Varje svar på input() kör programmet igen med alla svar hittills."
   },
   "ro": {
     "language": "Română",
@@ -1997,7 +2069,10 @@ window.portfolioLanguages = {
     "running": "Se execută…",
     "saveCode": "Descarcă codul",
     "pixelHelp": "Desenează pe o grilă de 32 × 32 cu pixel(x, y, color).",
-    "local": "În browser"
+    "local": "În browser",
+    "calculator": "Calculator",
+    "value": "Introdu o valoare",
+    "inputHelp": "Fiecare răspuns la input() repornește programul cu toate răspunsurile de până acum."
   },
   "el": {
     "language": "Ελληνικά",
@@ -2077,7 +2152,10 @@ window.portfolioLanguages = {
     "running": "Εκτελείται…",
     "saveCode": "Λήψη κώδικα",
     "pixelHelp": "Σχεδιάστε σε πλέγμα 32 × 32 με τη συνάρτηση pixel(x, y, color).",
-    "local": "Στο πρόγραμμα περιήγησης"
+    "local": "Στο πρόγραμμα περιήγησης",
+    "calculator": "Αριθμομηχανή",
+    "value": "Εισάγετε τιμή",
+    "inputHelp": "Κάθε απάντηση στην input() επανεκκινεί το πρόγραμμα με όλες τις απαντήσεις."
   },
   "cs": {
     "language": "Čeština",
@@ -2157,6 +2235,9 @@ window.portfolioLanguages = {
     "running": "Probíhá…",
     "saveCode": "Stáhnout kód",
     "pixelHelp": "Kreslete do mřížky 32 × 32 pomocí pixel(x, y, color).",
-    "local": "V prohlížeči"
+    "local": "V prohlížeči",
+    "calculator": "Kalkulačka",
+    "value": "Zadejte hodnotu",
+    "inputHelp": "Každá odpověď na input() spustí program znovu se všemi dosavadními odpověďmi."
   }
 };

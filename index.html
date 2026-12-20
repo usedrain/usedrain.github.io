@@ -6,21 +6,22 @@
   <title>drain - Portfolio</title>
   <meta name="description" content="drain — проекты и заметки разработчика.">
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-  <link rel="stylesheet" href="style.css?v=arcade3">
-  <link rel="stylesheet" href="studio.css?v=arcade3">
+  <link rel="stylesheet" href="style.css?v=terminal4">
+  <link rel="stylesheet" href="studio.css?v=terminal4">
   <script>
     try {
       if (localStorage.getItem('drain.arcade.theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <script src="config.js?v=arcade3" defer></script>
-  <script src="city.js?v=arcade3" defer></script>
-  <script src="languages.js?v=arcade3" defer></script>
-  <script src="site.js?v=arcade3" defer></script>
-  <script src="programs.js?v=arcade3" defer></script>
-  <script src="studio.js?v=arcade3" defer></script>
-  <script src="examples/local.js?v=arcade3" defer></script>
-  <script src="assets/scene.min.js?v=arcade3" defer></script>
+  <script src="config.js?v=terminal4" defer></script>
+  <script src="city.js?v=terminal4" defer></script>
+  <script src="languages.js?v=terminal4" defer></script>
+  <script src="site.js?v=terminal4" defer></script>
+  <script src="programs.js?v=terminal4" defer></script>
+  <script src="terminal.js?v=terminal4" defer></script>
+  <script src="studio.js?v=terminal4" defer></script>
+  <script src="examples/local.js?v=terminal4" defer></script>
+  <script src="assets/scene.min.js?v=terminal4" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +34,7 @@
     <div class="skyline"><canvas></canvas><canvas></canvas><canvas></canvas></div>
   </div>
   <header class="frame masthead">
-    <a class="brand" href="#top"><img src="source/logo.svg?v=arcade3" width="104" height="50" alt="drain"></a>
+    <a class="brand" href="#top"><img src="source/logo.svg?v=terminal4" width="104" height="50" alt="drain"></a>
     <nav id="nav" aria-label="Навигация" data-aria="nav">
       <a class="active" href="#top" data-i18n="home">Главная</a>
       <a href="#projects" data-i18n="projects">Проекты</a>
@@ -70,7 +71,7 @@
     <div class="stage">
       <div class="model-box" data-hint="Потяните, чтобы повернуть">
         <div class="sparkles" aria-hidden="true"></div>
-        <img src="assets/still.png?v=arcade3" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
+        <img src="assets/still.png?v=terminal4" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
         <canvas id="model" tabindex="-1" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
         <div id="speech" aria-hidden="true" hidden>
           <div class="bubble">
@@ -164,12 +165,13 @@
     </section>
   </main>
   <footer class="frame">
-    <a class="brand" href="#top"><img src="source/logo.svg?v=arcade3" width="104" height="50" alt="drain"></a>
+    <a class="brand" href="#top"><img src="source/logo.svg?v=terminal4" width="104" height="50" alt="drain"></a>
     <a data-link="github" target="_blank" rel="noopener">GitHub</a>
     <a data-link="telegram" target="_blank" rel="noopener" hidden>Telegram</a>
     <a href="#top"><span data-i18n="top">Наверх</span> <svg class="icon up"><use href="#arrow"/></svg></a>
   </footer>
   <dialog id="studio" aria-labelledby="studio-title">
+    <div class="studio-layout">
     <div class="studio-panel">
       <header class="studio-titlebar">
         <img src="assets/cat.svg" width="30" height="28" alt="">
@@ -201,12 +203,23 @@
           </div>
         </div>
         <div class="result">
-          <div class="file"><span data-i18n="output">Результат</span><i></i><b dir="ltr">32 × 32</b></div>
-          <div class="monitor"><canvas id="output" width="32" height="32" data-aria="output" aria-label="Результат"></canvas></div>
-          <pre id="log" role="status" dir="auto"></pre>
+          <div class="file"><span data-i18n="output">Результат</span><i></i><b id="engine-name" dir="ltr"></b></div>
+          <canvas id="output" width="32" height="32" hidden></canvas>
+          <pre id="log" role="status" dir="auto" tabindex="0"></pre>
+          <form id="console-input" hidden autocomplete="off">
+            <label for="answer" id="prompt"></label>
+            <input id="answer" dir="auto" type="text" spellcheck="false" maxlength="1024" autocapitalize="off">
+            <button type="submit" aria-label="Enter" title="Enter">↵</button>
+          </form>
         </div>
       </div>
       <p id="code-helper"></p>
+    </div>
+    <div id="studio-tv" aria-hidden="true">
+      <div class="crt-backup">
+        <canvas id="crt-screen" width="1024" height="720"></canvas>
+      </div>
+    </div>
     </div>
   </dialog>
   <dialog id="detail" aria-labelledby="dialog-title">

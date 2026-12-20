@@ -97,7 +97,8 @@ function start(){
   block(computer,"#9f97b6",0,.18,1.448,3.55,2.6,.16,.078);
   block(computer,"#514966",0,.175,1.51,3.41,2.48,.15,.07);
   block(computer,"#1a162c",0,.17,1.565,3.32,2.39,.16,.08);
-  const display=paintMap(512,360);
+  const display=paintMap(1024,720);
+  display.ctx.scale(2,2);
   const glass=new T.MeshBasicMaterial({map:display.texture});
   const screen=new T.PlaneGeometry(3.21,2.27,40,30);
   const points=screen.attributes.position;
@@ -187,9 +188,20 @@ function start(){
   const logo=new Image();
   logo.onload=()=>{previous="";dirty=true;};
   logo.src=mark;
+  const tv=document.querySelector("#studio-tv");
   let preview=null;
   window.addEventListener("drain-preview",e=>{
+    const wasOpen=!!preview;
     preview=e.detail;
+    if(!!preview!==wasOpen){
+      drag=null;
+      spin=velocity=roll=tx=ty=yaw=pitch=0;
+      speech.hidden=true;
+      showMobilePad();
+      running=true;
+      resize();
+      nextCall=performance.now()+3600;
+    }
     previous="";
     dirty=true;
   });
@@ -208,9 +220,10 @@ function start(){
       const height=4+(1-power)**3*35;
       c.fillRect(256-length/2,180-height/2,length,height);
     }else if(preview){
-      c.imageSmoothingEnabled=false;
-      c.drawImage(preview,96,20,320,320);
-      c.imageSmoothingEnabled=true;
+      c.shadowBlur=0;
+      c.drawImage(preview,0,0,512,360);
+      display.texture.needsUpdate=true;
+      return;
     }else if(page===1){
       if(index===0){
         const palette=["#ff70a1","#ffae54","#ffe075","#64ffd2","#84bcff","#c69bff"];
@@ -306,9 +319,11 @@ function start(){
   document.body.classList.add("has-scene");
   function showMobilePad() {
     const show = mobile.matches && section2.getBoundingClientRect().top < innerHeight && home.getBoundingClientRect().bottom<=0;
-    const parent=show ? mobilePad : home;
+    const parent=preview ? tv : show ? mobilePad : home;
     if(surface.parentElement!==parent) {
       parent.append(surface,speech);
+      surface.tabIndex=preview ? -1 : 0;
+      tv.classList.toggle("rendered",!!preview&&mount.classList.contains("ready"));
       speech.hidden=true;
       nextCall=performance.now()+1800;
       dirty=true;
@@ -349,12 +364,13 @@ function start(){
   let ignoreClick=false;
   const edit=()=>window.dispatchEvent(new Event("drain-edit"));
   surface.onpointerdown=e=>{
-    if(!e.isPrimary || e.button!==0)return;
+    if(preview||!e.isPrimary || e.button!==0)return;
     ignoreClick=false;
     surface.setPointerCapture(e.pointerId);
     drag={x:e.clientX,y:e.clientY,a:spin};velocity=0;
   };
   surface.onpointermove=e=>{
+    if(preview)return;
     const hit=point(e);
     hoverKey=hit>=0?hit:-1;
     overScreen=hit===-2&&!drag;
@@ -373,7 +389,7 @@ function start(){
   // Open on click, after the pointer has been released, so the same tap
   // cannot dismiss the dialog by landing on its backdrop.
   surface.onclick=e=>{
-    if(ignoreClick&&e.detail!==0)return;
+    if(preview||ignoreClick&&e.detail!==0)return;
     const hit=point(e);
     if(keyboardMode){
       if(hit>=0)skills[hit].click();else react();
@@ -404,7 +420,7 @@ function start(){
   function resize(){
     const w=surface.clientWidth,h=surface.clientHeight;
     if(!w||!h)return;
-    const scale=Math.min(w/7.15,h/7.45);
+    const scale=preview?Math.min(w,h)/6.78:Math.min(w/7.15,h/7.45);
     camera.top=h/scale/2;camera.bottom=-camera.top;
     camera.right=w/scale/2;camera.left=-camera.right;
     camera.updateProjectionMatrix();
@@ -452,9 +468,9 @@ function start(){
       return ease(clamp(1-section.getBoundingClientRect().top/distance));
     };
     const onPad=surface.parentElement===mobilePad;
-    const targetB=mobile.matches?(onPad?mobileProgress():0):progress(section2);
-    const targetA=mobile.matches?Number(onPad):progress(section1);
-    const damp=reduced||!started ? 1 : 1-Math.exp(-dt*.215);
+    const targetB=preview?0:mobile.matches?(onPad?mobileProgress():0):progress(section2);
+    const targetA=preview?0:mobile.matches?Number(onPad):progress(section1);
+    const damp=preview||reduced||!started ? 1 : 1-Math.exp(-dt*.215);
     slide=mix(slide,targetB,damp);
     turn=mix(turn,targetA,damp);
     const b=slide,a=turn;
@@ -484,6 +500,11 @@ function start(){
     rig.rotation.set(tilt+pitch+roll,-.44+.59*a-.41*b+yaw+spin+Math.sin(t*.89)*.025+entry*.82,
       -.03+.03*a-.04*b+entry*.08);
     rig.position.set(.13-.32*a+.18*b,-.18-.39*a+.52*b+bob*.069-.15*entry,0);
+    if(preview){
+      // A stable front view leaves the cat free to animate above the code.
+      rig.rotation.set(.122,0,0);
+      rig.position.set(-.23,-.35,0);
+    }
     const squeeze=1-.12*Math.abs(roll)-.06*Math.abs(Math.sin(spin));
     desk.scale.setScalar((1+.018*a)*squeeze);
 
@@ -492,6 +513,7 @@ function start(){
     const fold=ease(clamp((b-.025)/.86));
     computer.scale.set(1-.025*fold,Math.max(.001,1-fold),1-.13*fold);
     computer.position.set(0,shelfY+.05-1.7*(1-fold),-.26*fold);
+    if(preview)computer.scale.set(1.13,1.055,1);
     computer.visible=fold<.999;
     ledge.visible=dock>.02;
     ledge.scale.set(.973+.027*dock,Math.max(.001,dock),.96);
@@ -573,9 +595,9 @@ function start(){
 
     renderer.render(scene,camera);
     placeSpeech();
-    if(!started){surface.tabIndex=0;mount.classList.add("ready");started=true;}
+    if(!started){surface.tabIndex=preview?-1:0;tv.classList.toggle("rendered",!!preview);mount.classList.add("ready");started=true;}
   }
-  surface.addEventListener("webglcontextlost",e=>{e.preventDefault();surface.tabIndex=-1;mount.classList.remove("ready");running=false;});
+  surface.addEventListener("webglcontextlost",e=>{e.preventDefault();surface.tabIndex=-1;tv.classList.remove("rendered");mount.classList.remove("ready");running=false;});
   surface.addEventListener("webglcontextrestored",()=>{running=true;dirty=true;started=false;});
   requestAnimationFrame(loop);
 }

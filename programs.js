@@ -65,6 +65,23 @@ console.log(colors.length + " colors");`
     rainbow:js.rainbow.replace("const colors =", "const colors: string[] =").replace("const y =", "const y: number =")
   };
   const py = {
+    calculator:`a = float(input("a = "))
+op = input("+  -  *  /  ? ")
+b = float(input("b = "))
+
+if op == "+":
+    print(a + b)
+elif op == "-":
+    print(a - b)
+elif op == "*":
+    print(a * b)
+elif op == "/":
+    if b == 0:
+        print("÷ 0 !")
+    else:
+        print(a / b)
+else:
+    print("?", op)`,
     heart:`color = "#ff659a"
 heart = [
     "01100110",

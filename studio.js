@@ -10,9 +10,27 @@
   const output = panel.querySelector("#output");
   const log = panel.querySelector("#log");
   const gutter = panel.querySelector(".gutter");
-  const ctx=output.getContext("2d");
+  const ctx=output.getContext("2d",{willReadFrequently:true});
   const t = window.drainText;
 
+  const screen=window.drainScreen;
+  const form=panel.querySelector("#console-input");
+  const prompt=panel.querySelector("#prompt");
+  const answer=panel.querySelector("#answer");
+  let inputs=[], focusInput=false;
+  function clearInput(){
+    inputs=[];
+    focusInput=false;
+    form.hidden=true;
+    answer.value="";
+  }
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(form.hidden||panel.hasAttribute("aria-busy"))return;
+    inputs.push(answer.value);
+    answer.value="";
+    execute(true,true);
+  };
   const programs=window.drainPrograms;
   const selector=panel.querySelector("#programming");
   const languageList=panel.querySelector("#program-options");
@@ -35,7 +53,7 @@
     if(!loaders.has(name)){
       loaders.set(name,new Promise((resolve,reject)=>{
         const script=document.createElement("script");
-        script.src="assets/"+name+".min.js?v=arcade3";
+        script.src="assets/"+name+".min.js?v=terminal4";
         script.onload=()=>engines[name]?resolve(engines[name]):script.onerror();
         script.onerror=()=>{loaders.delete(name);script.remove();reject(new Error("load"));};
         document.head.appendChild(script);
@@ -56,8 +74,20 @@
     stop();
     const failure=data.unavailable?t("unavailable"):data.timeout?t("timeout"):data.error;
     log.classList.toggle("failure",Boolean(failure));
-    log.textContent=failure?t("error")+" · "+failure:(data.logs||[]).join("\n")||t("printed");
-    log.scrollTop=0;
+    const waiting=language==="py"&&!failure&&typeof data.prompt==="string";
+    if(language==="py")helper.textContent=waiting||inputs.length
+      ? t("inputHelp") : "MicroPython · "+t("local")+" · "+t("pixelHelp");
+    const text=(data.logs||[]).join("\n");
+    log.textContent=failure?[text,t("error")+" · "+failure].filter(Boolean).join("\n")
+      :text||(waiting?"":t("printed"));
+    form.hidden=!waiting;
+    if(waiting){
+      prompt.textContent=data.prompt.slice(0,512)||"›";
+      answer.setAttribute("aria-label",data.prompt||t("value"));
+      answer.placeholder=t("value");
+      if(focusInput&&panel.open)answer.focus({preventScroll:true});
+    }
+    log.scrollTop=log.scrollHeight;
     ctx.clearRect(0,0,32,32);
     if(!failure&&Array.isArray(data.pixels)){
       data.pixels.slice(0,1024).forEach((ink,i)=>{
@@ -67,7 +97,7 @@
         ctx.fillRect(i%32,Math.floor(i/32),1,1);
       });
     }
-    window.dispatchEvent(new CustomEvent("drain-preview",{detail:output}));
+    screen.draw();
   }
 
   // MicroPython has a JS bridge. Create its worker inside a fresh opaque
@@ -122,14 +152,18 @@
     }catch{if(job.id===serial)result({error:t("rustOffline")});}
   }
 
-  async function execute(manual=false){
+  async function execute(manual=false,resume=false){
     if(!panel.open||(remote()&&!manual))return;
     stop();
-    const job={id:serial,code:code.value};
+    if(!resume)clearInput();
+    focusInput=manual||document.activeElement===example;
+    const job={id:serial,code:code.value,inputs:[...inputs]};
     panel.setAttribute("aria-busy","true");
     log.classList.remove("failure");
     log.dataset.busy="true";
     log.textContent=t("running");
+    ctx.clearRect(0,0,32,32);
+    screen.draw();
     if(remote())return runRust(job);
     const fail=()=>{if(serial===job.id)result({unavailable:true});};
     const receive=data=>{if(serial===job.id&&data.id===job.id)result(data);};
@@ -158,7 +192,9 @@
     drafts.set(key(),code.value);
     refreshNumbers();
     stop();
+    clearInput();
     if(auto())delay=setTimeout(execute,320);
+    screen.draw();
   }
   code.addEventListener("input",()=>{undo.hidden=true;update();});
   code.addEventListener("keydown",event=>{
@@ -172,14 +208,16 @@
   live.onchange=()=>{if(auto())execute();else stop();};
   function showDraft(value){
     stop();
+    clearInput();
     drafts.set(key(),value);
     code.value=value;
+    code.setSelectionRange(0,0);
     code.scrollTop=code.scrollLeft=0;
     refreshNumbers();
     ctx.clearRect(0,0,32,32);
     log.classList.remove("failure");
     log.textContent=remote()?t("rustHelp"):"";
-    window.dispatchEvent(new CustomEvent("drain-preview",{detail:null}));
+    screen.draw();
     if(auto())execute();
   }
   reset.onclick=()=>{
@@ -214,7 +252,7 @@
       }
     };
     items.onkeydown=e=>{
-      const buttons=[...items.children],pos=buttons.indexOf(e.target);
+      const buttons=[...items.children].filter(el=>!el.hidden),pos=buttons.indexOf(e.target);
       if(e.key==="ArrowDown"||e.key==="ArrowUp"){
         e.preventDefault();
         buttons[(pos+(e.key==="ArrowUp"?-1:1)+buttons.length)%buttons.length].focus();
@@ -250,7 +288,7 @@
     };
     languageList.append(item);
   }
-  for(const id of Object.keys(programs.js.samples)){
+  for(const id of Object.keys(programs.py.samples)){
     const item=document.createElement("button");
     item.dataset.sample=id;
     item.onclick=()=>{
@@ -267,6 +305,7 @@
     const program=programs[language];
     for(const el of languageList.children)el.setAttribute("aria-current",String(el.dataset.program===language));
     for(const el of samples.children){
+      el.hidden=!(el.dataset.sample in program.samples);
       el.setAttribute("aria-current",String(el.dataset.sample===active));
       el.textContent=t(el.dataset.sample);
     }
@@ -282,7 +321,7 @@
     panel.querySelector("#filename").textContent="drain."+language;
     panel.querySelector("#download-code").title=t("saveCode");
     panel.dataset.language=language;
-    panel.classList.toggle("text-only",remote()||language==="sql");
+    panel.querySelector("#engine-name").textContent=program.name;
     live.parentElement.hidden=remote();
     run.querySelector("span").textContent=t(remote()?"rustRun":"run");
     run.title=remote()?t("rustHelp"):"Ctrl + Enter";
@@ -296,6 +335,7 @@
     showDraft(drafts.get(key())??original());
   }
   code.value=original();
+  code.setSelectionRange(0,0);
   function openEditor(){
     if(panel.open)return;
     labels();
@@ -304,6 +344,7 @@
     refreshNumbers();
     if(auto())execute();
     else if(remote())log.textContent=t("rustHelp");
+    screen.draw();
     if(!matchMedia("(pointer:coarse)").matches)code.focus({preventScroll:true});
   }
   window.addEventListener("drain-edit",openEditor);
@@ -318,8 +359,12 @@
   panel.querySelector("#leave").onclick=()=>panel.close();
   panel.addEventListener("click",event=>{if(event.target===panel)panel.close();});
   panel.addEventListener("close",()=>{
+    if(panel.open)return;
     closeMenus();
     stop();
-    window.dispatchEvent(new CustomEvent("drain-preview",{detail:null}));
+    clearInput();
+    screen.close();
+    const target=document.querySelector(".stage.ready #model")||still;
+    target.focus({preventScroll:true});
   });
 })();
