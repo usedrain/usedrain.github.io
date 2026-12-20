@@ -3,14 +3,45 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 
 const mount = document.querySelector(".stage");
 const surface = document.querySelector("#model");
+const speech = document.querySelector("#speech");
+const speechText = speech.querySelector("span");
 const media = matchMedia("(prefers-reduced-motion: reduce)");
 const mobile = matchMedia("(max-width: 800px)");
 const clamp = (v, min=0, max=1) => Math.min(max, Math.max(min,v));
 const mix = (a,b,t) => a+(b-a)*t;
 const ease = x => x*x*(3-2*x);
+const lines=[
+  ["Мяу!", "Meow!"], ["Мур-р", "Purr"], ["Мяу?", "Mew?"],
+  ["Мрр...", "Prr..."], ["Мяу~", "Meow~"], ["Мур!", "Mrrp!"]
+];
+let line=-1, hideSpeech;
+function translateSpeech(){
+  if(line>=0)speechText.textContent=lines[line][document.documentElement.lang==="en"?1:0];
+}
+new MutationObserver(translateSpeech).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+function speak(){
+  line=(line+1)%lines.length;
+  translateSpeech();
+  speech.hidden=false;
+  speech.classList.remove("talking");
+  void speech.offsetWidth;
+  speech.classList.add("talking");
+  clearTimeout(hideSpeech);
+  if(!webgl)hideSpeech=setTimeout(()=>speech.hidden=true,2450);
+}
 const webgl = surface.getContext("webgl2", {alpha:true,antialias:true,preserveDrawingBuffer:true});
 if (webgl) start();
-else surface.hidden=true;
+else {
+  surface.hidden=true;
+  const still=document.querySelector(".still");
+  speech.classList.add("still-speech");
+  function idle(){
+    const rect=still.getBoundingClientRect();
+    if(!media.matches&&!document.hidden&&rect.bottom>0&&rect.top<innerHeight)speak();
+    setTimeout(idle,11000);
+  }
+  setTimeout(idle,2100);
+}
 
 function start(){
   const renderer = new T.WebGLRenderer({canvas:surface,context:webgl,alpha:true,antialias:true});
@@ -108,8 +139,10 @@ function start(){
   cube(head,fur,0,0,0,18,6,8.5);
   cube(head,fur,0,5.8,0,12,1,8);
   cube(head,black,0,-4.7,0,14,1.4,8);
+  const ears=[];
   for(const s of [-1,1]){
     const ear=group(head,s*.661,.514,0);
+    ears.push(ear);
     cube(ear,fur,0,1,.1,5,4,5);
     cube(ear,fur,s,3.8,.1,3,2,5);
     cube(ear,fur,s*1.5,5,.1,2,1.2,4.9);
@@ -128,6 +161,8 @@ function start(){
     cube(head,highlight,s*9.52,-2.16,4.49,2.4,.42,.28);
   }
   cube(head,pink,0,-1,4.65,1.42,.78,.4);
+  const mouth=block(head,"#130e28",0,-.32,.561,.263,.14,.012);
+  const tongue=block(head,flat("#ff8da7"),0,-.373,.572,.148,.073,.018);
   cube(head,"#9c84ad",0,-1.76,4.64,.52,.9,.22);
   for(let i of [-1,1]){
     cube(head,"#bca8d2",i*.86,-2.18,4.64,1.26,.49,.21);
@@ -235,15 +270,42 @@ function start(){
   const raycaster=new T.Raycaster(), cursor=new T.Vector2();
   let active=0, skill=0, drag=null,tx=0,ty=0,yaw=0,roll=0,spin=0,velocity=0,lastTime=0;
   let reaction=0,hoverKey=-1,running=true,dirty=true;
+  let nextCall=performance.now()+1900,callStart=-5000,petStart=-5000;
+  let speechOnRight=false,heartOffset=0;
+  const cheek=new T.Vector3();
+  function placeSpeech(){
+    if(speech.hidden)return;
+    const w=surface.clientWidth,h=surface.clientHeight;
+    const bw=speech.offsetWidth,bh=speech.offsetHeight;
+    // Project the cheek to CSS pixels after all pose and camera changes.
+    head.localToWorld(cheek.set(-1.06,.02,.57)).project(camera);
+    const x=(cheek.x+1)*w/2,y=(1-cheek.y)*h/2;
+    const left=x-bw-9;
+    const useRight=speechOnRight;
+    let destX=left,destY=y-bh-7;
+    if(useRight){
+      head.localToWorld(cheek.set(1.02,.52,.61)).project(camera);
+      destX=(cheek.x+1)*w/2+6;
+      destY=(1-cheek.y)*h/2-bh-10;
+    }
+    speech.classList.toggle("reverse",useRight);
+    const minLeft=mobile.matches ? 1 : (turn<.26 ? -w*.12 : w*.077);
+    const px=clamp(destX,minLeft,w-bw-1),py=clamp(destY,-10,h-bh);
+    speech.style.transform="translate3d("+Math.round(px)+"px,"+Math.round(py)+"px,0)";
+    speech.style.visibility=Math.abs(spin)>1.35?"hidden":"visible";
+  }
   const section1=document.querySelector("#projects"),section2=document.querySelector("#about");
   const mobilePad=document.querySelector(".mobile-pad");
   const home=surface.parentElement;
+  new MutationObserver(()=>{dirty=true;}).observe(speech,{attributes:true,attributeFilter:["hidden"]});
   document.body.classList.add("has-scene");
   function showMobilePad() {
     const show = mobile.matches && section2.getBoundingClientRect().top < innerHeight && home.getBoundingClientRect().bottom<=0;
     const parent=show ? mobilePad : home;
     if(surface.parentElement!==parent) {
-      parent.appendChild(surface);
+      parent.append(surface,speech);
+      speech.hidden=true;
+      nextCall=performance.now()+1800;
       dirty=true;
     }
   }
@@ -263,7 +325,18 @@ function start(){
     p.addEventListener("click",choose);
   });
   skills.forEach((el,i)=>el.addEventListener("click",()=>{skill=i;dirty=true;}));
-  function react(){reaction=performance.now()+1650;dirty=true;}
+  function call(now){
+    callStart=now;
+    speechOnRight=mobile.matches || turn>.25;
+    nextCall=now+9200+Math.random()*5400;
+    speak();
+  }
+  function react(){
+    petStart=performance.now();
+    reaction=petStart+1650;
+    call(petStart);
+    dirty=true;
+  }
   surface.onpointerdown=e=>{
     if(!e.isPrimary || e.button!==0)return;
     surface.setPointerCapture(e.pointerId);
@@ -319,7 +392,11 @@ function start(){
     renderer.setSize(w,h,false);dirty=true;
   }
   new ResizeObserver(resize).observe(surface);resize();
-  new IntersectionObserver(([entry])=>{running=entry.isIntersecting;dirty=true;}).observe(surface);
+  new IntersectionObserver(([entry])=>{
+    running=entry.isIntersecting;
+    if(!running)speech.hidden=true;
+    dirty=true;
+  }).observe(surface);
   window.addEventListener("scroll",()=>dirty=true,{passive:true});
   media.addEventListener("change",()=>{dirty=true;tx=0;ty=0;});
   let pitch=0,started=false,boot=0,keyboardMode=false,slide=0,turn=0;
@@ -340,11 +417,16 @@ function start(){
     requestAnimationFrame(loop);
     if(!running||document.hidden)return;
     const reduced=media.matches;
-    if(reduced&&!dirty&&reaction===0&&!drag)return;
+    if(reduced&&!dirty&&reaction===0&&!drag&&speech.hidden)return;
     if(ms-lastTime<1000/(drag||dirty?65:32))return;
     const dt=Math.min(2,(ms-lastTime)/16.67);lastTime=ms;
     dirty=false;
     const t=reduced?0:ms*.001;
+    if(!speech.hidden&&ms-callStart>=2450)speech.hidden=true;
+    if(!reduced&&ms>=nextCall&&!drag&&!document.querySelector("dialog[open]")){
+      const bounds=surface.getBoundingClientRect();
+      if(bounds.top<innerHeight*.72&&bounds.top+bounds.height*.3>60)call(ms);
+    }
     if(reaction<ms)reaction=0;
     const happy=reaction>ms;
     const progress=section=>{
@@ -418,24 +500,61 @@ function start(){
       key.position.y=.04+size*.4+enlarge*(key.userData.offset+.035);
     });
     screenDraw(a>.46?1:0,active,Math.floor(t*1.55)%4!==2,happy,fold);
-    body.scale.y=1+.026*Math.sin(t*2.7);
-    head.position.y=.71+.021*Math.sin(t*2.7)+(happy?.095:0);
-    head.rotation.z=happy?.1:Math.sin(t*1.18)*.019;
-    head.rotation.y=-yaw*1.4+.12;
-    const blink=t%4.8>4.6||t%7.4>7.23;
-    eyes.forEach((p,i)=>{p.scale.y=blink||happy?.16:1;p.rotation.z=happy?(i?-.22:.22):0;});
-    paws[1].position.y=happy?.14+.08*Math.sin(t*13):0;
-    heart.position.y=1.66+Math.sin(t*2.22)*.092+(happy?.14:0);
+    // Independent, tapered movements keep the cat's resting pose continuous.
+    const beat=(p,width)=>p>0&&p<width?Math.sin(Math.PI*p/width)**2:0;
+    const syllable=(ms-callStart)/1000;
+    const talking=reduced?0:beat(syllable,.51)+.78*beat(syllable-.58,.44);
+    const petTime=(ms-petStart)/1000;
+    const cuddle=reduced?Number(happy):ease(clamp(petTime/.23))*ease(clamp((1.65-petTime)/.35));
+    const idle=!happy&&syllable>2.45&&!reduced;
+    const doze=idle?beat(t%17.6-7.2,3.8):0;
+    const stretch=idle?beat(t%13.2-4.1,2.4):0;
+    const lean=beat(t%12.8-1.6,2.1)-beat(t%12.8-9.9,1.95);
+    body.scale.y=1+.031*Math.sin(t*2.7)+.043*cuddle-.065*doze;
+    head.position.y=.71+.021*Math.sin(t*2.7)+cuddle*.105+.058*talking-.13*doze;
+    head.rotation.z=.14*cuddle+.105*lean+Math.sin(t*1.18)*.019+.07*doze;
+    head.rotation.y=-yaw*1.4+.12+.115*lean;
+    head.rotation.x=pitch*.8+.125*doze-.082*talking-.04*cuddle;
+    const blink=Math.max(beat(t%4.81-4.54,.26),beat(t%7.4-7.03,.28));
+    eyes.forEach((p,i)=>{
+      const wink=i===0?beat(t%15.8-5.8,.47):0;
+      const shut=Math.max(blink,clamp(doze*2),cuddle,wink);
+      p.scale.y=1-.86*shut;
+      p.rotation.z=cuddle*(i?-.22:.22);
+      p.position.x=(i===0?-.488:.488)+.042*lean;
+    });
+    ears.forEach((ear,i)=>{
+      const phase=t%(i?5.4:7.7)-(i?2.45:1.04);
+      const twitch=beat(phase,.32)+.6*beat(phase-.31,.28);
+      ear.rotation.z=(i?-1:1)*(.36*twitch+.115*talking+.19*doze);
+      ear.rotation.x=-.19*twitch+.09*cuddle;
+    });
+    tongue.visible=mouth.visible=talking>.035;
+    mouth.scale.y=tongue.scale.y=talking;
+    tongue.position.y=-.298-.075*talking;
+    paws.forEach((paw,i)=>{
+      const knead=(.5+.5*Math.cos(t*9+Math.PI*i))*cuddle;
+      const reach=stretch*(i?.28:1);
+      paw.position.y=.185*knead-.125*reach;
+      paw.position.z=1.43+.18*knead+.27*reach;
+      paw.rotation.x=.21*knead+.32*reach;
+      paw.rotation.z=(i?-1:1)*.12*reach;
+    });
+    const floatAside=speechOnRight&&!speech.hidden&&syllable<2.38?1:0;
+    heartOffset=mix(heartOffset,floatAside,reduced?1:Math.min(1,.22*dt));
+    heart.position.x=1.38+heartOffset*1.04;
+    heart.position.y=1.66+Math.sin(t*2.22)*.092+.125*cuddle-.51*heartOffset;
     heart.rotation.y=.35+Math.sin(t*.95)*.16;
-    heart.scale.setScalar(happy?1.38+.12*Math.sin(t*11):1+.07*Math.sin(t*4.44));
+    heart.scale.setScalar(1+.07*Math.sin(t*4.44)+cuddle*(.29+.09*Math.sin(t*11)));
     tail.forEach((node,i)=>{
-      const f=i/17, wave=Math.sin(t*2.2+f*2.3);
+      const f=i/17, wave=Math.sin(t*2.2+f*2.3)*(1-.8*doze)+.5*cuddle*Math.sin(t*6+f*2);
       node.position.set(1.46+Math.min(1,i*.18)*.85+.88*Math.pow(f,3)+.19*wave*f,
         .58-i*.208+Math.min(i,4)*.17+Math.pow(f,6)*1.13+.34*wave*f*f,
         -.18+f*.79+.29*Math.sin(t*1.9+f*4)*f);
     });
 
     renderer.render(scene,camera);
+    placeSpeech();
     if(!started){mount.classList.add("ready");started=true;}
   }
   surface.addEventListener("webglcontextlost",e=>{e.preventDefault();mount.classList.remove("ready");running=false;});

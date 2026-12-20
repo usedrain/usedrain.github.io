@@ -27,6 +27,8 @@
 
 @font-face{font-family:Unbounded;src:url(assets/fonts/unbounded-latin.woff2);font-weight:200 900;font-display:swap}
 @font-face{font-family:Unbounded;src:url(assets/fonts/unbounded-cyrillic.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Arcade;src:url(assets/fonts/arcade-latin.woff2);font-display:swap}
+@font-face{font-family:Arcade;src:url(assets/fonts/arcade-cyrillic.woff2);font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
 :root {
   color-scheme:dark;
   --paper:#09090e;
@@ -125,9 +127,26 @@ main{position:relative}
 h1{font:770 clamp(82px,8.5vw,132px)/1.08 var(--wide);letter-spacing:-.078em;margin-left:-.043em}
 .cursor{display:inline-block;width:.44em;height:.11em;background:#ac91fe;margin-left:.06em;vertical-align:-.005em}
 .role{font:500 clamp(20px,1.9vw,29px)/1.35 var(--mono);letter-spacing:-.05em;color:var(--accent);margin-top:16px;display:flex;gap:.45em;align-items:baseline}
-#type{overflow:hidden;white-space:nowrap;display:inline-block;animation:typing 1s .45s steps(11,end) both}
-#type:after{content:"";display:inline-block;width:2px;background:currentColor;height:1em;margin-left:4px;vertical-align:-.15em;animation:blink 1.15s steps(1) infinite}
-@keyframes typing{from{max-width:0}to{max-width:6.6em}}
+#type{display:block;text-align:left;line-height:1.55}
+#type span{display:block;width:fit-content;white-space:nowrap;animation:typing .62s .36s steps(17,end) both}
+#type span+span{animation-delay:.98s;animation-duration:.73s;animation-timing-function:steps(20,end)}
+#type span+span:after{content:"";display:inline-block;width:2px;background:currentColor;height:1em;margin-left:4px;vertical-align:-.15em;animation:blink 1.15s steps(1) infinite}
+@keyframes typing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#speech{position:absolute;top:0;left:0;pointer-events:none;z-index:2;--unit:clamp(2px,.21vw,3px);width:calc(46 * var(--unit));height:calc(23 * var(--unit));filter:drop-shadow(0 5px 9px #24113c38)}
+.bubble{position:relative;width:100%;height:100%;transform-origin:75% 90%}
+.bubble svg{display:block;width:100%;height:100%}
+.bubble span{position:absolute;inset:0 0 31%;display:grid;place-items:center;white-space:nowrap;color:#241637;font:calc(var(--unit) * 5.3)/1 Arcade,monospace;letter-spacing:-.04em;padding-top:var(--unit)}
+#speech.reverse svg{transform:scaleX(-1)}
+#speech.reverse .bubble{transform-origin:25% 90%}
+#speech.still-speech{left:1%;top:9%}
+#speech.talking .bubble{animation:say 2.45s ease both}
+@keyframes say{
+  0%{opacity:0;transform:scale(.62) translateY(6px)}
+  8%{opacity:1;transform:scale(1.07)}
+  15%,82%{opacity:1;transform:scale(1)}
+  46%{transform:translateY(-3px)}
+  100%{opacity:0;transform:scale(.94) translateY(-8px)}
+}
 @keyframes blink{50%{opacity:0}}
 .bio,.about p{color:var(--text);font-size:clamp(17px,1.36vw,20px);line-height:1.64;margin-top:24px}
 .hero-links{gap:16px;margin-top:35px}
@@ -287,10 +306,11 @@ details a,details button{margin-bottom:4px}
   .brand img{width:29px;height:29px}
   .controls{padding:0;gap:19px}
   .controls::before{display:none}
-  #menu{display:flex;flex-direction:column;justify-content:center;gap:6px;width:25px}
-  #menu span{background:currentColor;width:21px;height:2px;transition:transform .2s}
-  #menu[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
-  #menu[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  #menu{display:flex;flex-direction:column;justify-content:center;gap:5px;width:29px}
+  #menu span{background:currentColor;width:22px;height:2px;border-radius:1px;transition:transform .22s,opacity .18s}
+  #menu[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+  #menu[aria-expanded=true] span:nth-child(2){transform:scaleX(0);opacity:0}
+  #menu[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
   nav{display:none;position:absolute;top:calc(100% + 9px);width:100%;left:0;padding:13px 22px;font-size:18px;gap:0;border:1px solid var(--line);background:var(--panel);border-radius:17px;box-shadow:0 12px 48px #0004}
   nav.open{display:grid;justify-items:start}
   nav>*{padding-block:12px;text-align:left;width:100%}
@@ -312,7 +332,8 @@ details a,details button{margin-bottom:4px}
   .lives{gap:6px;margin-bottom:11px}
   .lives i{width:18px;height:16px}
   h1{font-size:clamp(67px,17vw,92px);margin:0}
-  .role{margin-top:11px;font-size:21px}
+  .role{margin-top:13px;font-size:clamp(18px,5.2vw,22px)}
+  :lang(en) .role{font-size:clamp(16px,4.6vw,21px)}
   .bio{font-size:16px;margin-top:16px;line-height:1.55}
   .hero-links{margin-top:22px}
   .hero-links .under{height:48px;padding-inline:18px;font-size:15px}

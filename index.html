@@ -53,7 +53,7 @@
           <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
         </svg>
       </button>
-      <button id="menu" aria-label="Меню" data-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+      <button id="menu" aria-label="Меню" data-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
   <main class="frame">
@@ -62,14 +62,25 @@
         <div class="sparkles" aria-hidden="true"></div>
         <img src="assets/still.png" alt="Пиксельный кот на мониторе" data-alt="A pixel cat on a monitor" class="still">
         <canvas id="model" tabindex="0" role="button" aria-label="Погладить кота. Поверните компьютер мышью или стрелками." data-label="Pet the cat. Drag or use the arrow keys to rotate."></canvas>
+        <div id="speech" aria-hidden="true" hidden>
+          <div class="bubble">
+            <svg viewBox="0 0 46 23" preserveAspectRatio="none" shape-rendering="crispEdges">
+              <path fill="#201734" d="M3 0H43V1H45V3H46V14H45V16H43V17H37V20H39V23H34V22H32V21H30V20H28V19H27V17H3V16H1V14H0V3H1V1H3Z"/>
+              <path fill="#c6a9ff" d="M3 1H43V2H44V3H45V14H44V15H43V16H36V20H37V21H34V20H32V19H30V18H28V16H3V15H2V14H1V3H2V2H3Z"/>
+              <path fill="#fff9ff" d="M3 1H43V2H44V3H45V12H44V13H43V14H35V18H34V19H32V18H30V17H29V14H3V13H2V12H1V3H2V2H3Z"/>
+            </svg>
+            <span></span>
+          </div>
+        </div>
       </div>
     </div>
     <section class="hero inset">
       <div class="intro">
         <div class="lives" aria-hidden="true"><i></i><i></i><i></i></div>
         <h1>drain<span class="cursor" aria-hidden="true"></span></h1>
-        <p class="role"><span aria-hidden="true">&gt;</span> <span id="type" data-en="Developer">Разработчик</span></p>
-        <p class="bio">soon...</p>
+        <p class="role"><span aria-hidden="true">&gt;</span>
+          <span id="type"><span data-en="Genius, billionaire,">Гений, миллиардер,</span> <span data-en="playboy, philanthropist.">плейбой, филантроп.</span></span>
+        </p>
         <div class="stack">
           <a href="#about" data-skill="0"><b class="js-chip">JS</b>JavaScript</a>
           <a href="#about" data-skill="1"><svg viewBox="0 0 20 20" fill="#ff996d" aria-hidden="true"><path d="M8 0h4v2h2V1h2v3h3v2h-1v2h2v4h-2v2h1v2h-3v3h-2v-1h-2v2H8v-2H6v1H4v-3H1v-2h1v-2H0V8h2V6H1V4h3V1h2v1h2z"/><circle cx="10" cy="10" r="7" fill="#231830"/><path d="M5 6h8v1h1v3h-2v1h2v2h1v1h-4v-3H9v2h1v1H5v-1h1V7H5zm4 1v2h2V7z" fill-rule="evenodd"/></svg>Rust</a>
@@ -140,7 +151,8 @@
     <section class="about inset" id="about">
       <div class="content"><div class="chapter">03 / 03 <i></i></div>
         <h2 data-en="About me">Обо мне</h2>
-        <p class="bio">soon...</p>
+        <p class="bio" data-en="I’m drain, an experienced developer. I’ve built many projects with AI, from small command-line tools to interactive 3D websites.">Я drain, опытный разработчик. С помощью ИИ я создал множество проектов — от небольших утилит для терминала до интерактивных сайтов с 3D-графикой.</p>
+        <p data-en="I use AI throughout development to try out ideas, build prototypes, debug code and write tests.">Работаю с ИИ на каждом этапе разработки. Проверяю идеи, собираю прототипы, ищу ошибки в коде и пишу тесты.</p>
         <div class="mobile-pad"></div>
         <div class="skills">
           <button class="skill" aria-pressed="true">JavaScript</button><button class="skill">Rust</button><button class="skill">Python</button>
