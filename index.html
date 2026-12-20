@@ -1,270 +1,269 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>drain - Portfolio</title>
-  <meta name="description" content="drain — проекты и заметки разработчика.">
-  <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-  <link rel="stylesheet" href="style.css?v=terminal4">
-  <link rel="stylesheet" href="studio.css?v=terminal4">
-  <script>
-    try {
-      if (localStorage.getItem('drain.arcade.theme') === 'light') document.documentElement.dataset.theme = 'light';
-    } catch {}
-  </script>
-  <script src="config.js?v=terminal4" defer></script>
-  <script src="city.js?v=terminal4" defer></script>
-  <script src="languages.js?v=terminal4" defer></script>
-  <script src="site.js?v=terminal4" defer></script>
-  <script src="programs.js?v=terminal4" defer></script>
-  <script src="terminal.js?v=terminal4" defer></script>
-  <script src="studio.js?v=terminal4" defer></script>
-  <script src="examples/local.js?v=terminal4" defer></script>
-  <script src="assets/scene.min.js?v=terminal4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drain - Portfolio</title>
+<meta name="description" content="drain — проекты и заметки разработчика.">
+<link rel="icon" type="image/svg+xml" href="assets/cat.svg">
+<link rel="stylesheet" href="style.min.css?v=670361244230">
+<script>(()=>{try{localStorage.getItem("drain.arcade.theme")==="light"&&(document.documentElement.dataset.theme="light")}catch{}})();</script>
+<script src="app.min.js?v=670361244230" defer></script>
+<script src="assets/scene.min.js?v=670361244230" defer></script>
 </head>
 <body id="top">
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  </svg>
-  <div class="backdrop" aria-hidden="true">
-    <div class="night"><div class="meteor"></div></div>
-    <div class="skyline"><canvas></canvas><canvas></canvas><canvas></canvas></div>
-  </div>
-  <header class="frame masthead">
-    <a class="brand" href="#top"><img src="source/logo.svg?v=terminal4" width="104" height="50" alt="drain"></a>
-    <nav id="nav" aria-label="Навигация" data-aria="nav">
-      <a class="active" href="#top" data-i18n="home">Главная</a>
-      <a href="#projects" data-i18n="projects">Проекты</a>
-      <a href="#about" data-i18n="about">Обо мне</a>
-      <button data-open="notes" data-i18n="notes">Заметки</button>
-      <a data-link="github" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
-    </nav>
-    <div class="controls">
-      <div class="language">
-        <button id="lang" type="button" aria-expanded="false" aria-controls="languages" aria-label="Выбрать язык" data-aria="choose">
-          <span id="lang-code">RU</span>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>
-        </button>
-        <div id="languages" hidden>
-          <div class="language-filter">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5"/></svg>
-            <input id="find-language" dir="auto" type="search" autocomplete="off" spellcheck="false" data-aria="findLanguage" placeholder="Поиск языка">
-            <span id="match-count"></span>
-          </div>
-          <div id="language-list"></div>
-          <p id="no-language" hidden data-i18n="noLanguage"></p>
-        </div>
-      </div>
-      <button id="theme" aria-label="Светлая тема" data-aria="theme" aria-pressed="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></g>
-          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
-        </svg>
-      </button>
-      <button id="menu" aria-label="Меню" data-aria="menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </header>
-  <main class="frame">
-    <div class="stage">
-      <div class="model-box" data-hint="Потяните, чтобы повернуть">
-        <div class="sparkles" aria-hidden="true"></div>
-        <img src="assets/still.png?v=terminal4" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
-        <canvas id="model" tabindex="-1" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
-        <div id="speech" aria-hidden="true" hidden>
-          <div class="bubble">
-            <svg viewBox="0 0 46 23" preserveAspectRatio="none" shape-rendering="crispEdges">
-              <path fill="#201734" d="M3 0H43V1H45V3H46V14H45V16H43V17H37V20H39V23H34V22H32V21H30V20H28V19H27V17H3V16H1V14H0V3H1V1H3Z"/>
-              <path fill="#c6a9ff" d="M3 1H43V2H44V3H45V14H44V15H43V16H36V20H37V21H34V20H32V19H30V18H28V16H3V15H2V14H1V3H2V2H3Z"/>
-              <path fill="#fff9ff" d="M3 1H43V2H44V3H45V12H44V13H43V14H35V18H34V19H32V18H30V17H29V14H3V13H2V12H1V3H2V2H3Z"/>
-            </svg>
-            <span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <section class="hero inset">
-      <div class="intro">
-        <div class="lives" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h1>drain<span class="cursor" aria-hidden="true"></span></h1>
-        <p class="role"><span aria-hidden="true">&gt;</span>
-          <span id="type" data-i18n="role">Разработчик</span>
-        </p>
-        <p class="tagline" data-i18n="tagline">Гений, миллиардер, плейбой, филантроп.</p>
-        <div class="stack">
-          <a href="#about" data-skill="0"><b class="js-chip">JS</b>JavaScript</a>
-          <a href="#about" data-skill="1"><svg viewBox="0 0 20 20" fill="#ff996d" aria-hidden="true"><path d="M8 0h4v2h2V1h2v3h3v2h-1v2h2v4h-2v2h1v2h-3v3h-2v-1h-2v2H8v-2H6v1H4v-3H1v-2h1v-2H0V8h2V6H1V4h3V1h2v1h2z"/><circle cx="10" cy="10" r="7" fill="#231830"/><path d="M5 6h8v1h1v3h-2v1h2v2h1v1h-4v-3H9v2h1v1H5v-1h1V7H5zm4 1v2h2V7z" fill-rule="evenodd"/></svg>Rust</a>
-          <a href="#about" data-skill="2"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#79bfff" d="M5 2h2V1h7v1h1v6h-1v1H6v1H4v4H2v-1H1V7h1V6h8V5H5z"/><path fill="#ffdb69" d="M15 18h-2v1H6v-1H5v-6h1v-1h8v-1h2V6h2v1h1v6h-1v1h-8v1h5z"/><path fill="#241b38" d="M7 2h2v2H7zm4 14h2v2h-2z"/></svg>Python</a>
-        </div>
-        <div class="hero-links">
-          <a class="under" href="#projects"><span data-i18n="projects">Проекты</span><svg class="icon down"><use href="#arrow"/></svg></a>
-          <a class="under" data-link="github" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.56v-2.14c-3.21.7-3.89-1.37-3.89-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.69 0-1.25.45-2.28 1.18-3.08-.11-.3-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.74.12 3.04.74.8 1.19 1.83 1.19 3.08 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.05.78 2.13v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub <svg class="icon"><use href="#out"/></svg></a>
-        </div>
-      </div>
-
-    </section>
-    <section class="projects inset" id="projects"><div class="content">
-
-      <div class="section-title">
-        <h2 data-i18n="projects">Проекты</h2>
-      </div>
-      <div id="project-list">
-        <button class="project" data-open="pixel">
-          <img class="sprite" width="48" height="48" alt="" src="assets/paint.svg">
-          <span class="description" data-i18n="paintDesc">Редактор пиксельных рисунков с экспортом в PNG</span>
-          <span class="name">pixel-paint</span>
-          <span class="tech js">JavaScript</span>
-          <span class="year">2026</span>
-          <svg class="icon"><use href="#out"/></svg>
-        </button>
-        <button class="project" data-open="rust">
-          <img class="sprite" width="48" height="48" alt="" src="assets/terminal.svg">
-          <span class="description" data-i18n="rustDesc">Счётчик строк, слов и символов в терминале</span>
-          <span class="name">linecount</span>
-          <span class="tech rust">Rust</span>
-          <span class="year">2026</span>
-          <svg class="icon"><use href="#out"/></svg>
-        </button>
-        <button class="project" data-open="python">
-          <img class="sprite" width="48" height="48" alt="" src="assets/kitty.svg">
-          <span class="description" data-i18n="catDesc">Кот из символов, который говорит вашими словами</span>
-          <span class="name">ascii-cat</span>
-          <span class="tech python">Python</span>
-          <span class="year">2026</span>
-          <svg class="icon"><use href="#out"/></svg>
-        </button>
-        <a class="project" id="portfolio" data-link="portfolio" target="_blank" rel="noopener" hidden>
-          <img class="sprite" width="48" height="48" alt="" src="assets/cat.svg">
-          <span class="description" data-i18n="portfolioDesc">Исходный код моего портфолио</span>
-          <span class="name">usedrain.github.io</span>
-          <span class="tech html">HTML</span>
-          <span class="year">2026</span>
-          <svg class="icon"><use href="#out"/></svg>
-        </a>
-      </div>
-      <div class="all-row">
-        <button id="all" aria-expanded="false" aria-controls="portfolio">
-          <span data-i18n="all">Все проекты</span><span hidden data-i18n="less">Свернуть</span>
-          <svg class="icon"><use href="#arrow"/></svg>
-        </button>
-      </div>
-    </div></section>
-    <section class="about inset" id="about">
-      <div class="content">
-        <h2 data-i18n="about">Обо мне</h2>
-        <p class="bio" data-i18n="bio">Я drain, опытный разработчик. С помощью ИИ я создал множество проектов — от небольших утилит для терминала до интерактивных сайтов с 3D-графикой.</p>
-        <p data-i18n="bio2">Работаю с ИИ на каждом этапе разработки. Проверяю идеи, собираю прототипы, ищу ошибки в коде и пишу тесты.</p>
-        <div class="mobile-pad"></div>
-        <div class="skills">
-          <button class="skill" aria-pressed="true">JavaScript</button><button class="skill">Rust</button><button class="skill">Python</button>
-          <button class="skill">HTML</button><button class="skill">CSS</button><button class="skill">Git</button>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="frame">
-    <a class="brand" href="#top"><img src="source/logo.svg?v=terminal4" width="104" height="50" alt="drain"></a>
-    <a data-link="github" target="_blank" rel="noopener">GitHub</a>
-    <a data-link="telegram" target="_blank" rel="noopener" hidden>Telegram</a>
-    <a href="#top"><span data-i18n="top">Наверх</span> <svg class="icon up"><use href="#arrow"/></svg></a>
-  </footer>
-  <dialog id="studio" aria-labelledby="studio-title">
-    <div class="studio-layout">
-    <div class="studio-panel">
-      <header class="studio-titlebar">
-        <img src="assets/cat.svg" width="30" height="28" alt="">
-        <h2 id="studio-title" data-i18n="editor">Редактор кода</h2>
-        <button id="leave" data-aria="close" aria-label="Закрыть" autofocus><svg class="icon"><use href="#cross"/></svg></button>
-      </header>
-      <div class="toolbar">
-        <div class="picker">
-          <button id="programming" type="button" aria-expanded="false" aria-controls="program-options" data-aria="programming"><b class="badge">JS</b><span>JavaScript</span></button>
-          <div class="choices" id="program-options" hidden></div>
-        </div>
-        <div class="picker">
-          <button id="example" type="button" aria-expanded="false" aria-controls="samples" data-aria="examples"><span data-i18n="heart">Сердце</span></button>
-          <div class="choices" id="samples" hidden></div>
-        </div>
-        <button id="reset" data-i18n="reset">Сбросить</button>
-        <button id="undo" data-i18n="undo" hidden>Отменить</button>
-        <label><input id="live" type="checkbox" checked><span data-i18n="live">Автозапуск</span></label>
-        <button id="run" title="Ctrl + Enter"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 0l11 7-11 7Z"/></svg><span>Запустить</span></button>
-      </div>
-      <div class="workspace">
-        <div class="source" dir="ltr">
-          <div class="file"><b class="badge">JS</b><span id="filename">drain.js</span>
-            <button id="download-code" data-aria="saveCode" aria-label="Скачать код"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></button>
-          </div>
-          <div class="paper">
-            <div class="gutter" aria-hidden="true"></div>
-            <textarea id="code" aria-label="JavaScript" aria-describedby="code-helper" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="40000"></textarea>
-          </div>
-        </div>
-        <div class="result">
-          <div class="file"><span data-i18n="output">Результат</span><i></i><b id="engine-name" dir="ltr"></b></div>
-          <canvas id="output" width="32" height="32" hidden></canvas>
-          <pre id="log" role="status" dir="auto" tabindex="0"></pre>
-          <form id="console-input" hidden autocomplete="off">
-            <label for="answer" id="prompt"></label>
-            <input id="answer" dir="auto" type="text" spellcheck="false" maxlength="1024" autocapitalize="off">
-            <button type="submit" aria-label="Enter" title="Enter">↵</button>
-          </form>
-        </div>
-      </div>
-      <p id="code-helper"></p>
-    </div>
-    <div id="studio-tv" aria-hidden="true">
-      <div class="crt-backup">
-        <canvas id="crt-screen" width="1024" height="720"></canvas>
-      </div>
-    </div>
-    </div>
-  </dialog>
-  <dialog id="detail" aria-labelledby="dialog-title">
-    <div class="dialog-body">
-      <div class="section-title">
-        <h2 id="dialog-title"></h2>
-        <button id="close" aria-label="Закрыть" data-aria="close" autofocus><svg class="icon"><use href="#cross"/></svg></button>
-      </div>
-      <section id="notes" data-title="Заметки" hidden>
-        <details>
-          <summary data-i18n="notePixel">Как нарисовать чёткий пиксель</summary>
-          <p data-i18n="bodyPixel">В редакторе сетка всего 16 на 16 пикселей. Я задал такой же размер холсту canvas, а затем растянул его через CSS. Свойство image-rendering: pixelated сохраняет чёткие края квадратов.</p>
-          <button class="under" data-open="pixel" data-i18n="openPaint">Открыть pixel-paint</button>
-        </details>
-        <details>
-          <summary data-i18n="noteRust">Как посчитать буквы в Rust</summary>
-          <p data-i18n="bodyRust">Слово «кот» занимает шесть байтов в UTF-8. В Rust метод len() у такой строки вернёт 6. Если считать через chars().count(), получим 3 — по одному значению Unicode на каждую букву.</p>
-          <button class="under" data-open="rust" data-i18n="openRust">Открыть linecount</button>
-        </details>
-      </section>
-      <section id="pixel" data-title="pixel-paint" hidden>
-        <p data-i18n="pixelIntro">Демо на JavaScript. Выберите цвет и рисуйте на холсте 16 × 16.</p>
-        <div class="drawing">
-          <canvas width="16" height="16" tabindex="0" aria-label="Холст. Стрелки перемещают курсор, пробел рисует." data-aria="canvas"></canvas>
-        </div>
-        <div class="paint-tools">
-          <button class="swatch" style="--paint:#181815" aria-label="Чёрный" data-aria="black" aria-pressed="true"></button>
-          <button class="swatch" style="--paint:#f24b24" aria-label="Оранжевый" data-aria="orange" aria-pressed="false"></button>
-          <button class="swatch" style="--paint:#ffffff" aria-label="Белый" data-aria="white" aria-pressed="false"></button>
-          <button id="clear" data-i18n="clear">Очистить</button>
-          <a id="save" download="pixel-paint.png" class="under" href="#">PNG <svg class="icon down"><use href="#arrow"/></svg></a>
-        </div>
-      </section>
-      <section id="rust" data-title="linecount" hidden>
-        <p data-i18n="rustIntro">Демо на Rust. Считает строки, слова и символы Unicode в файле UTF-8 или в стандартном потоке ввода.</p>
-        <pre><code>rustc linecount.rs
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<div class="backdrop" aria-hidden="true">
+<div class="night"><div class="meteor"></div></div>
+<div class="skyline"><canvas></canvas><canvas></canvas><canvas></canvas></div>
+</div>
+<header class="frame masthead">
+<a class="brand" href="#top"><img src="assets/logo.svg?v=670361244230" width="104" height="50" alt="drain"></a>
+<nav id="nav" aria-label="Навигация" data-aria="nav">
+<a class="active" href="#top" data-i18n="home">Главная</a>
+<a href="#projects" data-i18n="projects">Проекты</a>
+<a href="#about" data-i18n="about">Обо мне</a>
+<button data-open="notes" data-i18n="notes">Заметки</button>
+<a data-link="github" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
+</nav>
+<div class="controls">
+<div class="language">
+<button id="lang" type="button" aria-expanded="false" aria-controls="languages" aria-label="Выбрать язык" data-aria="choose">
+<span id="lang-code">RU</span>
+<svg class="icon" aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>
+</button>
+<div id="languages" hidden>
+<div class="language-filter">
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5"/></svg>
+<input id="find-language" dir="auto" type="search" autocomplete="off" spellcheck="false" data-aria="findLanguage" placeholder="Поиск языка">
+<span id="match-count"></span>
+</div>
+<div id="language-list"></div>
+<p id="no-language" hidden data-i18n="noLanguage"></p>
+</div>
+</div>
+<button id="theme" aria-label="Светлая тема" data-aria="theme" aria-pressed="false">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></g>
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+</svg>
+</button>
+<button id="menu" aria-label="Меню" data-aria="menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+</header>
+<main class="frame">
+<div class="stage">
+<div class="model-box" data-hint="Потяните, чтобы повернуть">
+<div class="sparkles" aria-hidden="true"></div>
+<img src="assets/still.png?v=670361244230" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
+<canvas id="model" tabindex="-1" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
+<div id="speech" aria-hidden="true" hidden>
+<div class="bubble">
+<svg viewBox="0 0 46 23" preserveAspectRatio="none" shape-rendering="crispEdges">
+<path fill="#201734" d="M3 0H43V1H45V3H46V14H45V16H43V17H37V20H39V23H34V22H32V21H30V20H28V19H27V17H3V16H1V14H0V3H1V1H3Z"/>
+<path fill="#c6a9ff" d="M3 1H43V2H44V3H45V14H44V15H43V16H36V20H37V21H34V20H32V19H30V18H28V16H3V15H2V14H1V3H2V2H3Z"/>
+<path fill="#fff9ff" d="M3 1H43V2H44V3H45V12H44V13H43V14H35V18H34V19H32V18H30V17H29V14H3V13H2V12H1V3H2V2H3Z"/>
+</svg>
+<span></span>
+</div>
+</div>
+</div>
+</div>
+<section class="hero inset">
+<div class="intro">
+<div class="lives" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>drain<span class="cursor" aria-hidden="true"></span></h1>
+<p class="role"><span aria-hidden="true">&gt;</span>
+<span id="type" data-i18n="role">Разработчик</span>
+</p>
+<p class="tagline" data-i18n="tagline">Гений, миллиардер, плейбой, филантроп.</p>
+<div class="stack">
+<a href="#about" data-skill="0"><b class="js-chip">JS</b>JavaScript</a>
+<a href="#about" data-skill="1"><svg viewBox="0 0 20 20" fill="#ff996d" aria-hidden="true"><path d="M8 0h4v2h2V1h2v3h3v2h-1v2h2v4h-2v2h1v2h-3v3h-2v-1h-2v2H8v-2H6v1H4v-3H1v-2h1v-2H0V8h2V6H1V4h3V1h2v1h2z"/><circle cx="10" cy="10" r="7" fill="#231830"/><path d="M5 6h8v1h1v3h-2v1h2v2h1v1h-4v-3H9v2h1v1H5v-1h1V7H5zm4 1v2h2V7z" fill-rule="evenodd"/></svg>Rust</a>
+<a href="#about" data-skill="2"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#79bfff" d="M5 2h2V1h7v1h1v6h-1v1H6v1H4v4H2v-1H1V7h1V6h8V5H5z"/><path fill="#ffdb69" d="M15 18h-2v1H6v-1H5v-6h1v-1h8v-1h2V6h2v1h1v6h-1v1h-8v1h5z"/><path fill="#241b38" d="M7 2h2v2H7zm4 14h2v2h-2z"/></svg>Python</a>
+</div>
+<div class="hero-links">
+<a class="under" href="#projects"><span data-i18n="projects">Проекты</span><svg class="icon down"><use href="#arrow"/></svg></a>
+<a class="under" data-link="github" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.56v-2.14c-3.21.7-3.89-1.37-3.89-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.69 0-1.25.45-2.28 1.18-3.08-.11-.3-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.74.12 3.04.74.8 1.19 1.83 1.19 3.08 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.05.78 2.13v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub <svg class="icon"><use href="#out"/></svg></a>
+</div>
+</div>
+</section>
+<section class="projects inset" id="projects"><div class="content">
+<div class="section-title">
+<h2 data-i18n="projects">Проекты</h2>
+</div>
+<div id="project-list">
+<button class="project" data-open="pixel">
+<img class="sprite" width="48" height="48" alt="" src="assets/paint.svg">
+<span class="description" data-i18n="paintDesc">Редактор пиксельных рисунков с экспортом в PNG</span>
+<span class="name" data-project="1">Проект 1</span>
+<span class="tech js">JavaScript</span>
+<span class="year">2026</span>
+<svg class="icon"><use href="#out"/></svg>
+</button>
+<button class="project" data-open="rust">
+<img class="sprite" width="48" height="48" alt="" src="assets/terminal.svg">
+<span class="description" data-i18n="rustDesc">Счётчик строк, слов и символов в терминале</span>
+<span class="name" data-project="2">Проект 2</span>
+<span class="tech rust">Rust</span>
+<span class="year">2026</span>
+<svg class="icon"><use href="#out"/></svg>
+</button>
+<button class="project" data-open="python">
+<img class="sprite" width="48" height="48" alt="" src="assets/kitty.svg">
+<span class="description" data-i18n="catDesc">Кот из символов, который говорит вашими словами</span>
+<span class="name" data-project="3">Проект 3</span>
+<span class="tech python">Python</span>
+<span class="year">2026</span>
+<svg class="icon"><use href="#out"/></svg>
+</button>
+<a class="project" id="portfolio" data-link="portfolio" target="_blank" rel="noopener" hidden>
+<img class="sprite" width="48" height="48" alt="" src="assets/cat.svg">
+<span class="description">drain · GitHub Pages</span>
+<span class="name" data-project="4">Проект 4</span>
+<span class="tech html">HTML</span>
+<span class="year">2026</span>
+<svg class="icon"><use href="#out"/></svg>
+</a>
+</div>
+<div class="all-row">
+<button id="all" aria-expanded="false" aria-controls="portfolio">
+<span data-i18n="all">Все проекты</span><span hidden data-i18n="less">Свернуть</span>
+<svg class="icon"><use href="#arrow"/></svg>
+</button>
+</div>
+</div></section>
+<section class="about inset" id="about">
+<div class="content">
+<h2 data-i18n="about">Обо мне</h2>
+<p class="bio" data-i18n="bio">Я drain, опытный разработчик. С помощью ИИ я создал множество проектов — от небольших утилит для терминала до интерактивных сайтов с 3D-графикой.</p>
+<p data-i18n="bio2">Работаю с ИИ на каждом этапе разработки. Проверяю идеи, собираю прототипы, ищу ошибки в коде и пишу тесты.</p>
+<div class="mobile-pad"></div>
+<div class="skills">
+<button class="skill" aria-pressed="true">JavaScript</button><button class="skill">Rust</button><button class="skill">Python</button>
+<button class="skill">HTML</button><button class="skill">CSS</button><button class="skill">Git</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="frame">
+<a class="brand" href="#top"><img src="assets/logo.svg?v=670361244230" width="104" height="50" alt="drain"></a>
+<a data-link="github" target="_blank" rel="noopener">GitHub</a>
+<a data-link="telegram" target="_blank" rel="noopener" hidden>Telegram</a>
+<a href="#top"><span data-i18n="top">Наверх</span> <svg class="icon up"><use href="#arrow"/></svg></a>
+</footer>
+<dialog id="studio" aria-labelledby="studio-title">
+<div class="studio-layout">
+<div class="studio-panel">
+<header class="studio-titlebar">
+<img src="assets/cat.svg" width="30" height="28" alt="">
+<h2 id="studio-title" data-i18n="editor">Редактор кода</h2>
+<button id="leave" data-aria="close" aria-label="Закрыть" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+</header>
+<div class="toolbar">
+<div class="picker">
+<button id="programming" type="button" aria-expanded="false" aria-controls="program-options" data-aria="programming"><b class="badge">JS</b><span>JavaScript</span></button>
+<div class="choices" id="program-options" hidden></div>
+</div>
+<div class="picker">
+<button id="example" type="button" aria-expanded="false" aria-controls="samples" data-aria="examples"><span data-i18n="heart">Сердце</span></button>
+<div class="choices" id="samples" hidden></div>
+</div>
+<button id="reset" data-i18n="reset">Сбросить</button>
+<button id="undo" data-i18n="undo" hidden>Отменить</button>
+<label><input id="live" type="checkbox" checked><span data-i18n="live">Автозапуск</span></label>
+<button id="run" title="Ctrl + Enter"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 0l11 7-11 7Z"/></svg><span>Запустить</span></button>
+</div>
+<div class="workspace">
+<div class="source" dir="ltr">
+<div class="file"><b class="badge">JS</b><span id="filename">drain.js</span>
+<button id="find-code" data-aria="findCode" aria-controls="find-bar" aria-expanded="false"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5"/></svg></button>
+<button id="copy-code" data-aria="copyCode"><svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4.6 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1.5"/></svg></button>
+<button id="download-code" data-aria="saveCode" aria-label="Скачать код"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></button>
+</div>
+<div id="find-bar" hidden>
+<input id="find-text" type="text" data-aria="findCode" autocomplete="off" spellcheck="false" maxlength="512">
+<small id="matches" role="status"></small>
+<button id="prev-match" data-aria="prevMatch">↑</button>
+<button id="next-match" data-aria="nextMatch">↓</button>
+<button id="end-search" data-aria="close">×</button>
+<input id="replace-text" type="text" data-aria="replaceCode" autocomplete="off" spellcheck="false" maxlength="512">
+<button id="replace-code" data-aria="replaceCode"><svg viewBox="0 0 20 20"><path d="M3 4h8a5 5 0 0 1 0 10H3m4-4-4 4 4 4"/></svg></button>
+<button id="replace-all" data-aria="replaceAll" data-i18n="replaceAll"></button>
+</div>
+<div class="paper">
+<pre id="highlight" aria-hidden="true"></pre>
+<div class="gutter" aria-hidden="true"></div>
+<textarea id="code" aria-label="JavaScript" aria-describedby="code-helper" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="40000"></textarea>
+</div>
+</div>
+<div class="result">
+<div class="file"><span data-i18n="output">Результат</span><i></i><b id="engine-name" dir="ltr"></b></div>
+<canvas id="output" width="32" height="32" hidden></canvas>
+<pre id="log" role="status" dir="auto" tabindex="0"></pre>
+<form id="console-input" hidden autocomplete="off">
+<label for="answer" id="prompt"></label>
+<input id="answer" dir="auto" type="text" spellcheck="false" maxlength="1024" autocapitalize="off">
+<button type="submit" aria-label="Enter" title="Enter">↵</button>
+</form>
+</div>
+</div>
+<p id="code-helper"></p>
+</div>
+<div id="studio-tv" aria-hidden="true">
+<div class="crt-backup">
+<canvas id="crt-screen" width="1024" height="720"></canvas>
+</div>
+</div>
+</div>
+</dialog>
+<dialog id="detail" aria-labelledby="dialog-title">
+<div class="dialog-body">
+<div class="section-title">
+<h2 id="dialog-title"></h2>
+<button id="close" aria-label="Закрыть" data-aria="close" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+</div>
+<section id="notes" hidden>
+<details>
+<summary data-i18n="notePixel">Как нарисовать чёткий пиксель</summary>
+<p data-i18n="bodyPixel">В редакторе сетка всего 16 на 16 пикселей. Я задал такой же размер холсту canvas, а затем растянул его через CSS. Свойство image-rendering: pixelated сохраняет чёткие края квадратов.</p>
+<button class="under" data-open="pixel" data-i18n="openPaint">Открыть Проект 1</button>
+</details>
+<details>
+<summary data-i18n="noteRust">Как посчитать буквы в Rust</summary>
+<p data-i18n="bodyRust">Слово «кот» занимает шесть байтов в UTF-8. В Rust метод len() у такой строки вернёт 6. Если считать через chars().count(), получим 3 — по одному значению Unicode на каждую букву.</p>
+<button class="under" data-open="rust" data-i18n="openRust">Открыть Проект 2</button>
+</details>
+</section>
+<section id="pixel" hidden>
+<p data-i18n="pixelIntro">Демо на JavaScript. Выберите цвет и рисуйте на холсте 16 × 16.</p>
+<div class="drawing">
+<canvas width="16" height="16" tabindex="0" aria-label="Холст. Стрелки перемещают курсор, пробел рисует." data-aria="canvas"></canvas>
+</div>
+<div class="paint-tools">
+<button class="swatch" style="--paint:#181815" aria-label="Чёрный" data-aria="black" aria-pressed="true"></button>
+<button class="swatch" style="--paint:#f24b24" aria-label="Оранжевый" data-aria="orange" aria-pressed="false"></button>
+<button class="swatch" style="--paint:#ffffff" aria-label="Белый" data-aria="white" aria-pressed="false"></button>
+<button id="clear" data-i18n="clear">Очистить</button>
+<a id="save" download="pixel-paint.png" class="under" href="#">PNG <svg class="icon down"><use href="#arrow"/></svg></a>
+</div>
+</section>
+<section id="rust" hidden>
+<p data-i18n="rustIntro">Демо на Rust. Считает строки, слова и символы Unicode в файле UTF-8 или в стандартном потоке ввода.</p>
+<pre><code>rustc linecount.rs
 ./linecount text.txt</code></pre>
-        <a class="under" href="examples/linecount.rs" download><span data-i18n="getRust">Скачать linecount.rs</span><svg class="icon down"><use href="#arrow"/></svg></a>
-      </section>
-      <section id="python" data-title="ascii-cat" hidden>
-        <p data-i18n="pythonIntro">Демо на Python. Передайте фразу в командной строке, и кот из ASCII-символов произнесёт её в терминале.</p>
-        <pre><code>python ascii-cat.py "meow!"</code></pre>
-        <a class="under" href="examples/ascii-cat.py" download><span data-i18n="getPy">Скачать ascii-cat.py</span><svg class="icon down"><use href="#arrow"/></svg></a>
-      </section>
-    </div>
-  </dialog>
+<a class="under" href="examples/linecount.rs" download><span data-i18n="getRust">Скачать linecount.rs</span><svg class="icon down"><use href="#arrow"/></svg></a>
+</section>
+<section id="python" hidden>
+<p data-i18n="pythonIntro">Демо на Python. Передайте фразу в командной строке, и кот из ASCII-символов произнесёт её в терминале.</p>
+<pre><code>python ascii-cat.py "meow!"</code></pre>
+<a class="under" href="examples/ascii-cat.py" download><span data-i18n="getPy">Скачать ascii-cat.py</span><svg class="icon down"><use href="#arrow"/></svg></a>
+</section>
+</div>
+</dialog>
 </body>
 </html>
