@@ -84,7 +84,7 @@ console.log(colors.length + " colors");`
     if(!loader){
       loader=new Promise((resolve,reject)=>{
         const script=document.createElement("script");
-        script.src="assets/runner.min.js";
+        script.src="assets/runner.min.js?v=crt2";
         script.onload=()=>resolve(URL.createObjectURL(new Blob([window.drainWorker],{type:"text/javascript"})));
         script.onerror=()=>{loader=null;reject(new Error("load"));};
         document.head.appendChild(script);
@@ -171,14 +171,23 @@ console.log(colors.length + " colors");`
     showDraft(examples[active]);
   };
   undo.onclick=()=>{undo.hidden=true;showDraft(beforeReset);};
-  document.querySelector("#open-studio").onclick=()=>{
+  function openEditor(){
     if(panel.open)return;
     panel.showModal();
     panel.scrollTop=0;
     refreshNumbers();
     if(live.checked)execute();
     if(!matchMedia("(pointer:coarse)").matches)code.focus({preventScroll:true});
-  };
+  }
+  window.addEventListener("drain-edit",openEditor);
+  const still=document.querySelector(".still");
+  still.addEventListener("click",openEditor);
+  still.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      openEditor();
+    }
+  });
   panel.querySelector("#leave").onclick=()=>panel.close();
   panel.addEventListener("click",event=>{if(event.target===panel)panel.close();});
   panel.addEventListener("close",()=>{

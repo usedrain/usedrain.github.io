@@ -6,20 +6,20 @@
   <title>drain - Portfolio</title>
   <meta name="description" content="drain — проекты и заметки разработчика.">
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="style.css?v=crt2">
+  <link rel="stylesheet" href="studio.css?v=crt2">
   <script>
     try {
       if (localStorage.getItem('drain.arcade.theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <script src="config.js" defer></script>
-  <script src="city.js" defer></script>
-  <script src="languages.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="studio.js" defer></script>
-  <script src="examples/local.js" defer></script>
-  <script src="assets/scene.min.js" defer></script>
+  <script src="config.js?v=crt2" defer></script>
+  <script src="city.js?v=crt2" defer></script>
+  <script src="languages.js?v=crt2" defer></script>
+  <script src="site.js?v=crt2" defer></script>
+  <script src="studio.js?v=crt2" defer></script>
+  <script src="examples/local.js?v=crt2" defer></script>
+  <script src="assets/scene.min.js?v=crt2" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +32,7 @@
     <div class="skyline"><canvas></canvas><canvas></canvas><canvas></canvas></div>
   </div>
   <header class="frame masthead">
-    <a class="brand" href="#top"><img src="assets/cat.svg" width="32" height="32" alt="">drain</a>
+    <a class="brand" href="#top"><img src="source/logo.webp?v=crt2" width="104" height="50" alt="drain"></a>
     <nav id="nav" aria-label="Навигация" data-aria="nav">
       <a class="active" href="#top" data-i18n="home">Главная</a>
       <a href="#projects" data-i18n="projects">Проекты</a>
@@ -41,12 +41,11 @@
       <a data-link="github" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
     </nav>
     <div class="controls">
-      <div class="language">
-        <button id="lang" aria-label="Выбрать язык" data-aria="choose" aria-expanded="false" aria-controls="languages">
-          <span>RU</span><svg class="icon" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>
-        </button>
-        <div id="languages" hidden></div>
-      </div>
+      <label class="language">
+        <span id="lang-code" aria-hidden="true">RU</span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>
+        <select id="lang" aria-label="Выбрать язык" data-aria="choose" dir="ltr"></select>
+      </label>
       <button id="theme" aria-label="Светлая тема" data-aria="theme" aria-pressed="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></g>
@@ -60,9 +59,8 @@
     <div class="stage">
       <div class="model-box" data-hint="Потяните, чтобы повернуть">
         <div class="sparkles" aria-hidden="true"></div>
-        <img src="assets/still.png" alt="Пиксельный кот на мониторе" data-alt="alt" class="still">
-        <canvas id="model" tabindex="0" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
-        <button id="open-studio" class="open-studio" data-i18n="edit">Открыть редактор</button>
+        <img src="assets/still.png?v=crt2" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
+        <canvas id="model" tabindex="-1" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
         <div id="speech" aria-hidden="true" hidden>
           <div class="bubble">
             <svg viewBox="0 0 46 23" preserveAspectRatio="none" shape-rendering="crispEdges">
@@ -155,7 +153,7 @@
     </section>
   </main>
   <footer class="frame">
-    <a class="brand" href="#top"><img src="assets/cat.svg" width="32" height="32" alt="">drain</a>
+    <a class="brand" href="#top"><img src="source/logo.webp?v=crt2" width="104" height="50" alt="drain"></a>
     <a data-link="github" target="_blank" rel="noopener">GitHub</a>
     <a data-link="telegram" target="_blank" rel="noopener" hidden>Telegram</a>
     <a href="#top"><span data-i18n="top">Наверх</span> <svg class="icon up"><use href="#arrow"/></svg></a>

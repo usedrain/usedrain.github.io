@@ -32,7 +32,6 @@ if (webgl) start();
 else {
   surface.hidden=true;
   const still=document.querySelector(".still");
-  still.onclick=()=>document.querySelector("#open-studio").click();
   speech.classList.add("still-speech");
   function idle(){
     const rect=still.getBoundingClientRect();
@@ -94,7 +93,7 @@ function start(){
   block(computer,"#b7b0cb",0,.05,-.76,3.44,2.97,1.84,.2);
   block(computer,"#d5cfe3",0,0,-.04,3.99,3.35,1.72,.17);
   block(computer,seam,0,0,.79,3.95,3.31,.1,.045);
-  block(computer,cream,0,0,1.12,4,3.38,.67,.155);
+  const bezel=block(computer,cream,0,0,1.12,4,3.38,.67,.155);
   block(computer,"#9f97b6",0,.18,1.448,3.55,2.6,.16,.078);
   block(computer,"#514966",0,.175,1.51,3.41,2.48,.15,.07);
   block(computer,"#1a162c",0,.17,1.565,3.32,2.39,.16,.08);
@@ -194,9 +193,9 @@ function start(){
     previous="";
     dirty=true;
   });
-  function screenDraw(page,index,on,react,fold){
+  function screenDraw(page,index,fold){
     const power=clamp((fold-.12)/.28);
-    const code=[page,index,on,react,Math.round(power*40),overScreen,document.documentElement.lang].join();
+    const code=[page,index,Math.round(power*40),overScreen].join();
     if(previous===code)return;
     previous=code;
     const c=display.ctx;
@@ -212,11 +211,6 @@ function start(){
       c.imageSmoothingEnabled=false;
       c.drawImage(preview,96,20,320,320);
       c.imageSmoothingEnabled=true;
-    }else if(react){
-      for(const x of [172,320]){
-        c.fillRect(x-18,134,50,12);c.fillRect(x-29,146,12,20);c.fillRect(x+32,146,12,20);
-      }
-      c.fillRect(224,226,64,13);c.fillRect(210,205,14,21);c.fillRect(288,205,14,21);
     }else if(page===1){
       if(index===0){
         const palette=["#ff70a1","#ffae54","#ffe075","#64ffd2","#84bcff","#c69bff"];
@@ -232,24 +226,10 @@ function start(){
       c.fillStyle="#e8e5ff";c.font="bold 30px monospace";c.textAlign="center";c.shadowBlur=0;
       c.fillText(["pixel-paint","linecount","ascii-cat","usedrain.github.io"][index],256,319);
     }else{
-      c.shadowBlur=0;
-      if(logo.naturalWidth)c.drawImage(logo,27,34,458,218);
-      c.font="bold 26px Inter, sans-serif";
-      c.textBaseline="middle";
-      c.textAlign="center";
-      const label=text("edit");
-      const width=Math.min(380,Math.ceil(c.measureText(label).width)+94);
-      const start=(512-width)/2;
-      c.fillStyle=overScreen?"#79ffd9":"#192d40";
-      c.strokeStyle=overScreen?"#adffeb":"#58958d";
-      c.lineWidth=2;
-      c.beginPath();c.roundRect(start,257,width,60,10);c.fill();c.stroke();
-      c.fillStyle=overScreen?"#172437":"#8affdd";
-      c.fillText(label,275,288,width-78);
-      c.fillRect(start+25,276,6,6);c.fillRect(start+31,282,6,6);
-      c.fillRect(start+25,288,6,6);
-      if(on||overScreen)c.fillRect(start+38,293,13,4);
-      c.textBaseline="alphabetic";
+      // Keep the entire screen available for the wordmark.
+      c.shadowColor="#a376ff";
+      c.shadowBlur=overScreen?26:9;
+      if(logo.naturalWidth)c.drawImage(logo,12,64,488,232);
     }
     c.shadowBlur=0;
     for(let y=0;y<360;y+=6){c.fillStyle="#090d2144";c.fillRect(0,y,512,2);}
@@ -341,7 +321,10 @@ function start(){
     const rect=surface.getBoundingClientRect();
     cursor.set(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height);
     raycaster.setFromCamera(cursor,camera);
-    if(!keyboardMode)return computer.visible&&raycaster.intersectObject(tube,false).length>0 ? -2 : -1;
+    if(!keyboardMode){
+      // A tap on the housing or the glass opens the same editor.
+      return computer.visible && raycaster.intersectObjects([tube,bezel],false).length ? -2 : -1;
+    }
     return pads.indexOf(raycaster.intersectObjects(pads,false)[0]?.object);
   };
   projects.forEach((p,i)=>{
@@ -363,8 +346,11 @@ function start(){
     call(petStart);
     dirty=true;
   }
+  let ignoreClick=false;
+  const edit=()=>window.dispatchEvent(new Event("drain-edit"));
   surface.onpointerdown=e=>{
     if(!e.isPrimary || e.button!==0)return;
+    ignoreClick=false;
     surface.setPointerCapture(e.pointerId);
     drag={x:e.clientX,y:e.clientY,a:spin};velocity=0;
   };
@@ -375,30 +361,33 @@ function start(){
     surface.style.cursor=hit!==-1?"pointer":"grab";
     dirty=true;
     if(!drag)return;
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>(e.pointerType==="touch"?12:6))ignoreClick=true;
+    if(!ignoreClick)return;
     spin=clamp(drag.a+(e.clientX-drag.x)*.011,-3.3,3.3);
     roll=clamp((e.clientY-drag.y)*.005,-.55,.5);
     dirty=true;
   };
   surface.onpointerleave=()=>{hoverKey=-1;overScreen=false;dirty=true;};
-  surface.onpointerup=e=>{
-    if(!drag)return;
-    const tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6;
-    drag=null;
-    if(!tap)return;
+  surface.onpointerup=()=>{drag=null;};
+  surface.onpointercancel=()=>{drag=null;ignoreClick=true;};
+  // Open on click, after the pointer has been released, so the same tap
+  // cannot dismiss the dialog by landing on its backdrop.
+  surface.onclick=e=>{
+    if(ignoreClick&&e.detail!==0)return;
+    const hit=point(e);
     if(keyboardMode){
-      const idx=point(e);if(idx>=0)skills[idx].click();else react();
-    }else if(point(e)===-2){
-      document.querySelector("#open-studio").click();
-    }else react();
+      if(hit>=0)skills[hit].click();else react();
+    }else if(hit===-2||e.detail===0)edit();
+    else react();
   };
-  surface.onpointercancel=()=>{drag=null;};
   surface.onkeydown=e=>{
     if(keyboardMode && ["ArrowRight","ArrowLeft","Enter"," "].includes(e.key)){
       e.preventDefault();
       skills[(skill+(e.key==="ArrowLeft"?5:1))%6].click();
       return;
     }
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();react();}
+    if(e.key==="Enter"){e.preventDefault();edit();}
+    if(e.key===" "){e.preventDefault();react();}
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
       e.preventDefault();
       const direction=e.key==="ArrowRight"?1:-1;
@@ -528,7 +517,7 @@ function start(){
       key.userData.offset=mix(key.userData.offset||0,target,Math.min(1,step*1.55));
       key.position.y=.04+size*.4+enlarge*(key.userData.offset+.035);
     });
-    screenDraw(a>.46?1:0,active,Math.floor(t*1.55)%4!==2,happy,fold);
+    screenDraw(a>.46?1:0,active,fold);
     // Independent, tapered movements keep the cat's resting pose continuous.
     const beat=(p,width)=>p>0&&p<width?Math.sin(Math.PI*p/width)**2:0;
     const syllable=(ms-callStart)/1000;
@@ -584,9 +573,9 @@ function start(){
 
     renderer.render(scene,camera);
     placeSpeech();
-    if(!started){mount.classList.add("ready");started=true;}
+    if(!started){surface.tabIndex=0;mount.classList.add("ready");started=true;}
   }
-  surface.addEventListener("webglcontextlost",e=>{e.preventDefault();mount.classList.remove("ready");running=false;});
+  surface.addEventListener("webglcontextlost",e=>{e.preventDefault();surface.tabIndex=-1;mount.classList.remove("ready");running=false;});
   surface.addEventListener("webglcontextrestored",()=>{running=true;dirty=true;started=false;});
   requestAnimationFrame(loop);
 }

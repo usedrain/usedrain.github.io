@@ -8,7 +8,7 @@ const lang = $("#lang");
 const menu = $("#menu");
 const nav = $("#nav");
 const dialog = $("#detail");
-const languages = $("#languages");
+
 
 $$("[data-link]").forEach(link => {
   const url = profile[link.dataset.link];
@@ -33,57 +33,44 @@ const dictionaries=window.portfolioLanguages;
 const t = key => dictionaries[root.lang][key];
 window.drainText = t;
 for (const [code,dict] of Object.entries(dictionaries)) {
-  const button = document.createElement("button");
-  button.lang = code;
-  button.dir = "auto";
-  button.dataset.language=code;
-  button.textContent = dict.language;
-  languages.append(button);
+  const option = new Option(dict.language,code);
+  option.lang = code;
+  option.dir = "auto";
+  lang.add(option);
 }
 function setLanguage(code) {
-  if(!Object.hasOwn(dictionaries,code))code="ru";
+  if(!Object.prototype.hasOwnProperty.call(dictionaries,code))code="ru";
   root.lang=code;
   root.dir=rtl.has(code)?"rtl":"ltr";
   document.title="drain - Portfolio";
   $('meta[name="description"]').content=t("meta");
-  $("#lang span").textContent=code.toUpperCase();
+  lang.value=code;
+  $("#lang-code").textContent=code.toUpperCase();
   $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
   $$("[data-aria]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.aria)));
   $$("[data-alt]").forEach(el=>el.alt=t(el.dataset.alt));
   $(".model-box").dataset.hint=t("rotate");
-  $$("[data-language]").forEach(el=>el.setAttribute("aria-current", el.dataset.language===code));
 }
 let initialLanguage="ru";
 try {initialLanguage=localStorage.getItem("drain.lang")||"ru";} catch {}
 setLanguage(initialLanguage);
-function showLanguages(open) {
-  lang.setAttribute("aria-expanded", open);
-  languages.hidden = !open;
-  if(open)languages.querySelector('[aria-current="true"]').scrollIntoView({block:"nearest"});
-}
 function showNav(open) {
   menu.setAttribute("aria-expanded", open);
   nav.classList.toggle("open", open);
 }
-lang.onclick = () => showLanguages(languages.hidden);
-menu.onclick = () => showNav(!nav.classList.contains("open"));
-$$("[data-language]").forEach(button => button.onclick = () => {
-  setLanguage(button.dataset.language);
-  savePreference("lang", root.lang);
-  showLanguages(false);
-  lang.focus();
+lang.addEventListener("change",()=>{
+  setLanguage(lang.value);
+  savePreference("lang",root.lang);
 });
+menu.onclick = () => showNav(!nav.classList.contains("open"));
 document.addEventListener("click", event => {
-  if (!event.target.closest(".language")) showLanguages(false);
   if (!event.target.closest("#menu")) showNav(false);
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   if (nav.classList.contains("open")) { showNav(false); menu.focus(); }
-  if (!languages.hidden) { showLanguages(false); lang.focus(); }
 });
 document.addEventListener("focusin", event => {
-  if (!event.target.closest(".language")) showLanguages(false);
   if (!event.target.closest("#menu,nav")) showNav(false);
 });
 menu.addEventListener("click", () => {

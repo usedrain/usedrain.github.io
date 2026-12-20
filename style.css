@@ -77,11 +77,11 @@ button{border:none;background:none;padding:0}
 .icon{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
 .down{rotate:90deg}.up{rotate:-90deg}
 .frame{width:min(88%,1280px);margin-inline:auto}
-.masthead,nav,nav a,.brand,.controls,#lang,footer,footer a,.under,.hero-links,.section-title,.all-row,#all,.tech,.paint-tools,.skills,.lives{display:flex;align-items:center}
+.masthead,nav,nav a,.brand,.controls,.language,footer,footer a,.under,.hero-links,.section-title,.all-row,#all,.tech,.paint-tools,.skills,.lives{display:flex;align-items:center}
 .masthead,footer{font-weight:500;gap:clamp(24px,3vw,54px);font-size:15px}
 .masthead{position:fixed;left:0;right:0;top:24px;z-index:5;height:68px;padding:0 31px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 36px #0000000c}
 .brand{font-family:var(--wide);font-size:22px;gap:11px;letter-spacing:-.05em;font-weight:680;margin-right:auto}
-.brand img{width:34px;height:34px}
+.brand img{display:block;width:104px;height:50px;object-fit:contain}
 nav{gap:clamp(22px,2.7vw,42px);color:var(--text)}
 nav a,footer a{gap:5px}nav .icon,footer .icon{width:15px;height:15px}
 nav>*{position:relative}
@@ -90,14 +90,12 @@ nav .active::after{content:"";position:absolute;height:2px;bottom:-8px;left:0;ri
 @keyframes stretch{from{transform:scaleX(0)}}
 .controls{gap:22px;position:relative;padding-left:clamp(22px,2.5vw,36px)}
 .controls:before{content:"";position:absolute;left:0;height:20px;width:1px;background:var(--line)}
-.language{position:relative}
-#lang{gap:7px;min-height:40px;font:500 14px var(--mono)}
-#lang .icon{width:10px;height:7px;stroke-width:1.6}
-#lang[aria-expanded=true] .icon{transform:rotate(180deg)}
-#languages,dialog{background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 18px 90px #05041077;border-radius:20px}
-#languages{position:absolute;top:110%;right:-18px;padding:7px;border-radius:14px}
-#languages button{padding:9px 16px;display:block;width:100%;text-align:left}
-#languages [aria-current=true]{color:var(--accent)}
+.language{position:relative;justify-content:center;gap:7px;min-width:45px;height:44px;font:500 14px var(--mono);cursor:pointer}
+.language .icon{width:10px;height:7px;stroke-width:1.6}
+.language:focus-within{outline:2px solid var(--accent);outline-offset:1px;border-radius:8px}
+#lang{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;font:16px Arial,sans-serif}
+#lang option{color:var(--ink);background:var(--panel)}
+dialog{background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 18px 90px #05041077;border-radius:20px}
 #theme,#close,#menu{display:grid;place-items:center;min-height:40px}
 #theme svg{transition:transform .45s}
 #theme:hover svg{transform:rotate(35deg)}
@@ -221,7 +219,7 @@ details p { margin: 16px 0 }
 #clear { margin: 0 6px }
 
 @media (hover:hover) {
-  nav>*:hover,footer a:hover,#all:hover,#theme:hover,#lang:hover,summary:hover,#languages button:hover{color:var(--hover)}
+  nav>*:hover,footer a:hover,#all:hover,#theme:hover,.language:hover,summary:hover{color:var(--hover)}
   .hero-links .under:hover,.project:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 6px 25px #946ffc24}
   .hero-links .under:first-child:hover{background:#cbbaff;box-shadow:0 5px 30px #9062f646}
   .project:hover .icon,nav a:hover .icon{transform:translate(2px,-2px)}
@@ -283,7 +281,7 @@ details a,details button{margin-bottom:4px}
   .frame{width:calc(100% - 40px);max-width:600px}
   .masthead{top:14px;height:58px;padding-inline:16px;border-radius:16px;gap:14px}
   .brand{font-size:19px;gap:8px}
-  .brand img{width:29px;height:29px}
+  .brand img{width:88px;height:42px}
   .controls{padding:0;gap:19px}
   .controls::before{display:none}
   #menu{display:flex;flex-direction:column;justify-content:center;gap:5px;width:29px}
@@ -328,7 +326,7 @@ details a,details button{margin-bottom:4px}
   .skills{gap:10px}
   footer{flex-wrap:wrap;font-size:14px;gap:16px;padding:26px 0}
   footer .brand{font-size:17px}
-  footer .brand img{display:none}
+  footer .brand img{width:72px;height:36px}
 }
 @media(max-width:380px){
   .frame{width:calc(100% - 26px)}
@@ -423,7 +421,7 @@ footer{position:relative;background:var(--glass);border-radius:20px 20px 0 0;pad
 
 /* The stage stays in the same column so that the monitor remains draggable in RTL. */
 :root[dir=rtl] main,:root[dir=rtl] .masthead,:root[dir=rtl] footer,
-.brand,.stack,.skills,.controls,#languages,.tech,.name,.role>span:first-child,pre code{direction:ltr}
+.brand,.stack,.skills,.controls,.tech,.name,.role>span:first-child,pre code{direction:ltr}
 :root[dir=rtl] :is(main .intro,main .content,nav,footer a:last-child){direction:rtl}
 :root[dir=rtl] :is(.project,nav>*){text-align:start}
 :root[dir=rtl] :is(.role,.tagline,.about p,dialog,summary,.description){letter-spacing:normal}
@@ -431,11 +429,6 @@ footer{position:relative;background:var(--glass);border-radius:20px 20px 0 0;pad
 :root[dir=rtl] .intro h1{direction:ltr}
 :root[dir=rtl] pre code{display:block}
 :root[dir=rtl] .stack{justify-content:end}
-#languages{width:min(380px,calc(100vw - 46px));max-height:min(480px,65dvh);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-#languages button{font:500 14px/1.45 Inter,Arial,sans-serif;letter-spacing:0;border-radius:8px;overflow-wrap:anywhere;min-height:42px}
-#languages [aria-current=true],#languages button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
-#languages button:focus-visible{outline-offset:-3px}
-#languages [aria-current=true]::after{content:"✓";margin-inline-start:.6em}
 #speech{width:calc(47 * var(--unit))}
 #speech span{white-space:nowrap;letter-spacing:0;font-size:calc(var(--unit) * 5)}
 :root:not(:lang(ru),:lang(en),:lang(uk)) #speech span{font:700 calc(var(--unit) * 6.4)/1.1 var(--mono),sans-serif}
@@ -443,8 +436,6 @@ footer{position:relative;background:var(--glass);border-radius:20px 20px 0 0;pad
 .paint-tools{flex-wrap:wrap}
 nav a,.hero-links a{white-space:nowrap}
 .hero-links{flex-wrap:wrap}
-#open-studio{z-index:3;position:absolute;bottom:0;left:50%;transform:translateX(-50%);pointer-events:auto;font:500 14px/1.3 var(--mono);color:var(--ink);background:var(--panel);padding:10px 16px;border:1px solid var(--accent);border-radius:8px;white-space:nowrap}
-.stage.ready #open-studio:not(:focus-visible){width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none;padding:0;border:0}
 .stage:not(.ready) .still{pointer-events:auto;cursor:pointer}
 .stage.ready .model-box:has(> #model:hover)::after{pointer-events:none}
 @media(min-width:801px) and (max-width:1180px){
@@ -454,12 +445,10 @@ nav a,.hero-links a{white-space:nowrap}
 }
 @media(max-width:800px){
   .tagline{margin:8px auto 0;font-size:15px}
-  #languages{position:fixed;inset:calc(100% + 8px) 0 auto auto;width:100%;max-height:min(490px,68dvh)}
   :root[dir=rtl] :is(.intro h1,.intro .stack){text-align:center;justify-content:center}
 }
 @media(max-width:390px){
   .tagline{font-size:14px}
   .hero-links .under{font-size:14px;padding-inline:12px}
   .hero-links{gap:10px}
-  #languages button{padding-inline:7px}
 }
