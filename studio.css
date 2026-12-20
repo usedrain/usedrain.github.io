@@ -1,0 +1,64 @@
+#studio {
+  width:min(940px,94vw);
+  max-width:none;
+  max-height:93dvh;
+  overflow:auto;
+  border-radius:20px;
+  background:var(--panel);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+  overscroll-behavior:contain;
+}
+.studio-panel{padding:22px;display:grid;gap:18px;min-width:0}
+.studio-titlebar,.toolbar,.toolbar label,#run,.file{display:flex;align-items:center;gap:10px}
+.studio-titlebar h2{font:590 clamp(19px,2.1vw,26px)/1.35 var(--wide);letter-spacing:-.04em}
+#leave{margin-inline-start:auto;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--paper)}
+#leave:hover,.toolbar button:not(#run):hover{color:var(--accent)}
+.toolbar{font-size:14px;flex-wrap:wrap}
+.toolbar button,.toolbar select{font:500 14px Inter,Arial,sans-serif;min-height:40px;padding-inline:13px;border-radius:10px;cursor:pointer}
+.toolbar select{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding-inline:10px;max-width:100%}
+.toolbar label{margin-inline-start:auto;gap:6px;cursor:pointer}
+#live{width:16px;height:16px;accent-color:#b398ff;margin:0}
+#run{background:#b49aff;color:#17112b;font-weight:650;padding-inline:18px}
+#run:hover{background:#cebcff}
+#run:active{transform:translateY(2px)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);gap:14px;min-width:0;height:clamp(318px,52vh,500px)}
+.workspace>div{border:1px solid #333146;border-radius:14px;min-width:0;min-height:0;overflow:hidden;display:grid;color:#eeeaff;background:#0d0e18}
+.source{grid-template-rows:43px minmax(0,1fr)}
+.file{border-bottom:1px solid #343147;color:#d4cbf1;padding-inline:16px;font:500 13px var(--mono);background:#191928;letter-spacing:0}
+.file b:not(.js-chip){font-size:12px;font-weight:400;color:#aaa5c9;margin-inline-start:auto}
+.file i{height:7px;width:7px;background:#67e9b7;box-shadow:0 0 10px #67e9b785;border-radius:50%}
+[aria-busy=true] .file i{background:#ffcb54}
+.paper{display:grid;grid-template-columns:44px minmax(0,1fr);min-height:0}
+.gutter,#code{font:14px/1.65 var(--mono);letter-spacing:0;white-space:pre;padding:14px 10px;margin:0}
+.gutter{color:#706992;text-align:right;overflow:hidden;background:#12121e;user-select:none;border-inline-end:1px solid #242335}
+#code{display:block;width:100%;border:0;resize:none;background:#0d0e18;color:#e3ddff;caret-color:#94f6d5;outline-offset:-2px;tab-size:2;overscroll-behavior:contain;scrollbar-width:thin;direction:ltr}
+.result{grid-template-rows:43px minmax(0,1fr) clamp(72px,11vh,108px)}
+.monitor{display:grid;place-items:center;min-height:0;background:radial-gradient(ellipse at center,#1d2340,transparent 90%);overflow:hidden;container-type:size}
+#output{width:min(100cqw,100cqh);aspect-ratio:1;image-rendering:pixelated;background-image:linear-gradient(#a8c9ff0a 1px,transparent 1px),linear-gradient(90deg,#a8c9ff0a 1px,transparent 1px);background-size:3.125% 3.125%}
+#log{color:#78f3cb;background:#0a0b13;border-top:1px solid #2b2b3a;border-radius:0;margin:0;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;tab-size:2;font:13px/1.55 var(--mono);letter-spacing:0;scrollbar-width:thin}
+#log.failure{color:#ff95ae}
+#code-helper{font-size:14px;line-height:1.55;color:var(--text);margin:0}
+@media(max-width:690px){
+ #studio{width:96vw;max-height:96dvh;border-radius:15px}
+ .studio-panel{padding:13px;gap:12px}
+ .workspace{grid-template-columns:100%;grid-template-rows:minmax(205px,31dvh) minmax(165px,24dvh);height:auto;gap:10px}
+ .source{grid-template-rows:34px minmax(0,1fr)}
+ .result{grid-template-columns:48% 52%;grid-template-rows:34px minmax(0,1fr)}
+ .result .file{grid-column:1/-1}
+ .gutter,#code{font-size:13px;padding:8px 7px}
+ #code:focus{font-size:16px}
+ .paper:focus-within .gutter{font-size:16px}
+ .paper{grid-template-columns:34px minmax(0,1fr)}
+ #log{border-top:0;border-inline-start:1px solid #2b2b3a;padding:8px;font-size:12px}
+ .toolbar{gap:7px;font-size:13px}
+ .toolbar button,.toolbar select,#run{padding-inline:9px;font-size:13px;min-height:36px}
+ #run{margin-inline-start:auto}
+ #code-helper{font-size:13px}
+}
+@media(max-width:440px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .toolbar #example{width:100%}
+ .toolbar label{margin-inline-start:0;grid-column:1}
+ .toolbar #undo{grid-column:1/-1}
+ .toolbar #run{justify-content:center;width:100%}
+}

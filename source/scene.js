@@ -1,5 +1,6 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import mark from "./logo.webp";
 
 const mount = document.querySelector(".stage");
 const surface = document.querySelector("#model");
@@ -10,17 +11,14 @@ const mobile = matchMedia("(max-width: 800px)");
 const clamp = (v, min=0, max=1) => Math.min(max, Math.max(min,v));
 const mix = (a,b,t) => a+(b-a)*t;
 const ease = x => x*x*(3-2*x);
-const lines=[
-  ["Мяу!", "Meow!"], ["Мур-р", "Purr"], ["Мяу?", "Mew?"],
-  ["Мрр...", "Prr..."], ["Мяу~", "Meow~"], ["Мур!", "Mrrp!"]
-];
+const text=window.drainText;
 let line=-1, hideSpeech;
 function translateSpeech(){
-  if(line>=0)speechText.textContent=lines[line][document.documentElement.lang==="en"?1:0];
+  if(line>=0)speechText.textContent=text("meows")[line];
 }
 new MutationObserver(translateSpeech).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function speak(){
-  line=(line+1)%lines.length;
+  line=(line+1)%text("meows").length;
   translateSpeech();
   speech.hidden=false;
   speech.classList.remove("talking");
@@ -34,6 +32,7 @@ if (webgl) start();
 else {
   surface.hidden=true;
   const still=document.querySelector(".still");
+  still.onclick=()=>document.querySelector("#open-studio").click();
   speech.classList.add("still-speech");
   function idle(){
     const rect=still.getBoundingClientRect();
@@ -185,10 +184,19 @@ function start(){
     [...row].forEach((bit,x)=>{if(bit==="1")block(heart,y===1&&x===1?flat("#fff0ed"):y>4?"#fa3875":"#ff5984",(x-3.5)*.084,(3-y)*.084,0,.085,.085,.16);});
   });
   // Screen phosphor and native scanlines.
-  let previous="";
+  let previous="",overScreen=false;
+  const logo=new Image();
+  logo.onload=()=>{previous="";dirty=true;};
+  logo.src=mark;
+  let preview=null;
+  window.addEventListener("drain-preview",e=>{
+    preview=e.detail;
+    previous="";
+    dirty=true;
+  });
   function screenDraw(page,index,on,react,fold){
     const power=clamp((fold-.12)/.28);
-    const code=[page,index,on,react,Math.round(power*40)].join();
+    const code=[page,index,on,react,Math.round(power*40),overScreen,document.documentElement.lang].join();
     if(previous===code)return;
     previous=code;
     const c=display.ctx;
@@ -200,6 +208,10 @@ function start(){
       const length=(1-ease(clamp((power-.52)/.48)))*404;
       const height=4+(1-power)**3*35;
       c.fillRect(256-length/2,180-height/2,length,height);
+    }else if(preview){
+      c.imageSmoothingEnabled=false;
+      c.drawImage(preview,96,20,320,320);
+      c.imageSmoothingEnabled=true;
     }else if(react){
       for(const x of [172,320]){
         c.fillRect(x-18,134,50,12);c.fillRect(x-29,146,12,20);c.fillRect(x+32,146,12,20);
@@ -220,11 +232,24 @@ function start(){
       c.fillStyle="#e8e5ff";c.font="bold 30px monospace";c.textAlign="center";c.shadowBlur=0;
       c.fillText(["pixel-paint","linecount","ascii-cat","usedrain.github.io"][index],256,319);
     }else{
-      for(let j=0;j<5;j++){
-        c.fillRect(162+j*15,112+15*j,32,16);
-        c.fillRect(162+j*15,232-15*j,32,16);
-      }
-      if(on)c.fillRect(270,230,92,18);
+      c.shadowBlur=0;
+      if(logo.naturalWidth)c.drawImage(logo,27,34,458,218);
+      c.font="bold 26px Inter, sans-serif";
+      c.textBaseline="middle";
+      c.textAlign="center";
+      const label=text("edit");
+      const width=Math.min(380,Math.ceil(c.measureText(label).width)+94);
+      const start=(512-width)/2;
+      c.fillStyle=overScreen?"#79ffd9":"#192d40";
+      c.strokeStyle=overScreen?"#adffeb":"#58958d";
+      c.lineWidth=2;
+      c.beginPath();c.roundRect(start,257,width,60,10);c.fill();c.stroke();
+      c.fillStyle=overScreen?"#172437":"#8affdd";
+      c.fillText(label,275,288,width-78);
+      c.fillRect(start+25,276,6,6);c.fillRect(start+31,282,6,6);
+      c.fillRect(start+25,288,6,6);
+      if(on||overScreen)c.fillRect(start+38,293,13,4);
+      c.textBaseline="alphabetic";
     }
     c.shadowBlur=0;
     for(let y=0;y<360;y+=6){c.fillStyle="#090d2144";c.fillRect(0,y,512,2);}
@@ -316,6 +341,7 @@ function start(){
     const rect=surface.getBoundingClientRect();
     cursor.set(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height);
     raycaster.setFromCamera(cursor,camera);
+    if(!keyboardMode)return computer.visible&&raycaster.intersectObject(tube,false).length>0 ? -2 : -1;
     return pads.indexOf(raycaster.intersectObjects(pads,false)[0]?.object);
   };
   projects.forEach((p,i)=>{
@@ -343,14 +369,17 @@ function start(){
     drag={x:e.clientX,y:e.clientY,a:spin};velocity=0;
   };
   surface.onpointermove=e=>{
-    if(keyboardMode){hoverKey=point(e);surface.style.cursor=hoverKey>=0?"pointer":"grab";dirty=true;}
-    else {surface.style.cursor="grab";hoverKey=-1;}
+    const hit=point(e);
+    hoverKey=hit>=0?hit:-1;
+    overScreen=hit===-2&&!drag;
+    surface.style.cursor=hit!==-1?"pointer":"grab";
+    dirty=true;
     if(!drag)return;
     spin=clamp(drag.a+(e.clientX-drag.x)*.011,-3.3,3.3);
     roll=clamp((e.clientY-drag.y)*.005,-.55,.5);
     dirty=true;
   };
-  surface.onpointerleave=()=>{hoverKey=-1;};
+  surface.onpointerleave=()=>{hoverKey=-1;overScreen=false;dirty=true;};
   surface.onpointerup=e=>{
     if(!drag)return;
     const tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6;
@@ -358,6 +387,8 @@ function start(){
     if(!tap)return;
     if(keyboardMode){
       const idx=point(e);if(idx>=0)skills[idx].click();else react();
+    }else if(point(e)===-2){
+      document.querySelector("#open-studio").click();
     }else react();
   };
   surface.onpointercancel=()=>{drag=null;};
@@ -401,10 +432,8 @@ function start(){
   media.addEventListener("change",()=>{dirty=true;tx=0;ty=0;});
   let pitch=0,started=false,boot=0,keyboardMode=false,slide=0,turn=0;
   function labelScene(){
-    const ru=document.documentElement.lang==="ru";
-    const keys=ru?"Клавиатура технологий. Выберите клавишу стрелками.":"Technology keys. Use the arrow keys to select.";
-    const pet=ru?"Погладить кота. Поверните компьютер мышью или стрелками.":surface.dataset.label;
-    surface.setAttribute("aria-label",keyboardMode?keys:pet);
+    surface.setAttribute("aria-label",text(keyboardMode?"keys":"scene"));
+    dirty=true;
   }
   new MutationObserver(labelScene).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function mobileProgress(){

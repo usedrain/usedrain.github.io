@@ -27,28 +27,39 @@ theme.onclick = () => {
   savePreference("arcade.theme", root.dataset.theme);
 };
 
-const translated = [
-  ...Array.from($$("[data-en]"), el => ({el, ru: el.textContent, en: el.dataset.en})),
-  ...Array.from($$("[data-label]"), el => ({el, attr: "aria-label", ru: el.ariaLabel, en: el.dataset.label})),
-  ...Array.from($$("[data-alt]"), el => ({el, attr: "alt", ru: el.alt, en: el.dataset.alt}))
-];
-function setLanguage(code) {
-  root.lang = code;
-  document.title = code === "en" ? "drain — Developer" : "drain — Разработчик";
-  $("#lang span").textContent = code.toUpperCase();
-  for (const item of translated) {
-    if (item.attr) item.el.setAttribute(item.attr, item[code]);
-    else item.el.textContent = item[code];
-  }
-  $$("[data-language]").forEach(el => el.setAttribute("aria-current", el.dataset.language === code));
-}
-let initialLanguage = "ru";
-try { if (localStorage.getItem("drain.lang") === "en") initialLanguage = "en"; } catch {}
-setLanguage(initialLanguage);
 
+const rtl = new Set(["ar","fa","he","ur"]);
+const dictionaries=window.portfolioLanguages;
+const t = key => dictionaries[root.lang][key];
+window.drainText = t;
+for (const [code,dict] of Object.entries(dictionaries)) {
+  const button = document.createElement("button");
+  button.lang = code;
+  button.dir = "auto";
+  button.dataset.language=code;
+  button.textContent = dict.language;
+  languages.append(button);
+}
+function setLanguage(code) {
+  if(!Object.hasOwn(dictionaries,code))code="ru";
+  root.lang=code;
+  root.dir=rtl.has(code)?"rtl":"ltr";
+  document.title="drain - Portfolio";
+  $('meta[name="description"]').content=t("meta");
+  $("#lang span").textContent=code.toUpperCase();
+  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  $$("[data-aria]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.aria)));
+  $$("[data-alt]").forEach(el=>el.alt=t(el.dataset.alt));
+  $(".model-box").dataset.hint=t("rotate");
+  $$("[data-language]").forEach(el=>el.setAttribute("aria-current", el.dataset.language===code));
+}
+let initialLanguage="ru";
+try {initialLanguage=localStorage.getItem("drain.lang")||"ru";} catch {}
+setLanguage(initialLanguage);
 function showLanguages(open) {
   lang.setAttribute("aria-expanded", open);
   languages.hidden = !open;
+  if(open)languages.querySelector('[aria-current="true"]').scrollIntoView({block:"nearest"});
 }
 function showNav(open) {
   menu.setAttribute("aria-expanded", open);
@@ -86,14 +97,13 @@ all.onclick = () => {
   all.setAttribute("aria-expanded", expand);
   all.firstElementChild.hidden = expand;
   all.children[1].hidden = !expand;
-  $("#count").textContent = expand ? "04" : "03";
+
 };
 
 $$("[data-open]").forEach(button => button.onclick = () => {
   const section = document.getElementById(button.dataset.open);
   $$("dialog section").forEach(el => el.hidden = el !== section);
-  $("#dialog-title").textContent = root.lang === "en" && section.dataset.englishTitle
-    ? section.dataset.englishTitle : section.dataset.title;
+  $("#dialog-title").textContent = section.id==="notes" ? t("notes") : section.dataset.title;
   if (nav.classList.contains("open")) menu.focus();
   if (!dialog.open) dialog.showModal();
   $("#close").focus();
@@ -213,32 +223,23 @@ for (const [x,y,size,delay] of [[11,27,19,1],[85,14,13,2],[92,47,19,.4],[61,9,10
 }
 
 let audioContext;
-const sound=$("#sound");
-const compactLayout=matchMedia("(max-width: 800px)");
-function positionSound() {
-  (compactLayout.matches ? nav : $(".hud")).appendChild(sound);
-}
-positionSound();
-compactLayout.addEventListener("change",positionSound);
 function chime(freq,offset=0){
-  if(sound.getAttribute("aria-pressed")!=="true"||!audioContext)return;
+  if (!window.AudioContext) return;
+  try {
+    audioContext??=new AudioContext();
+    if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+  } catch {return;}
   const at=audioContext.currentTime+offset;
   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
   osc.type="triangle"; osc.frequency.value=freq;
   gain.gain.setValueAtTime(.0001,at);
-  gain.gain.exponentialRampToValueAtTime(.12,at+.009);
+  gain.gain.exponentialRampToValueAtTime(.062,at+.009);
   gain.gain.exponentialRampToValueAtTime(.0001,at+.19);
   osc.connect(gain);gain.connect(audioContext.destination);
   osc.start(at);osc.stop(at+.2);
 }
-sound.onclick=()=>{
-  audioContext??=new AudioContext();
-  audioContext.resume();
-  sound.setAttribute("aria-pressed",sound.getAttribute("aria-pressed")!=="true");
-  chime(523);chime(784,.07);
-};
 document.addEventListener("click",event=>{
-  if(event.target.closest("#sound"))return;
+  if(!event.isTrusted)return;
   if(event.target.closest("#model")){chime(658);chime(988,.11);}
   else if(event.target.closest(".skill")) chime([392,440,523,587,659,784][[...$$(".skill")].indexOf(event.target)]);
   else if(event.target.closest("button,a,summary"))chime(520);
