@@ -6,20 +6,21 @@
   <title>drain - Portfolio</title>
   <meta name="description" content="drain — проекты и заметки разработчика.">
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-  <link rel="stylesheet" href="style.css?v=crt2">
-  <link rel="stylesheet" href="studio.css?v=crt2">
+  <link rel="stylesheet" href="style.css?v=arcade3">
+  <link rel="stylesheet" href="studio.css?v=arcade3">
   <script>
     try {
       if (localStorage.getItem('drain.arcade.theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <script src="config.js?v=crt2" defer></script>
-  <script src="city.js?v=crt2" defer></script>
-  <script src="languages.js?v=crt2" defer></script>
-  <script src="site.js?v=crt2" defer></script>
-  <script src="studio.js?v=crt2" defer></script>
-  <script src="examples/local.js?v=crt2" defer></script>
-  <script src="assets/scene.min.js?v=crt2" defer></script>
+  <script src="config.js?v=arcade3" defer></script>
+  <script src="city.js?v=arcade3" defer></script>
+  <script src="languages.js?v=arcade3" defer></script>
+  <script src="site.js?v=arcade3" defer></script>
+  <script src="programs.js?v=arcade3" defer></script>
+  <script src="studio.js?v=arcade3" defer></script>
+  <script src="examples/local.js?v=arcade3" defer></script>
+  <script src="assets/scene.min.js?v=arcade3" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +33,7 @@
     <div class="skyline"><canvas></canvas><canvas></canvas><canvas></canvas></div>
   </div>
   <header class="frame masthead">
-    <a class="brand" href="#top"><img src="source/logo.webp?v=crt2" width="104" height="50" alt="drain"></a>
+    <a class="brand" href="#top"><img src="source/logo.svg?v=arcade3" width="104" height="50" alt="drain"></a>
     <nav id="nav" aria-label="Навигация" data-aria="nav">
       <a class="active" href="#top" data-i18n="home">Главная</a>
       <a href="#projects" data-i18n="projects">Проекты</a>
@@ -41,11 +42,21 @@
       <a data-link="github" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
     </nav>
     <div class="controls">
-      <label class="language">
-        <span id="lang-code" aria-hidden="true">RU</span>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>
-        <select id="lang" aria-label="Выбрать язык" data-aria="choose" dir="ltr"></select>
-      </label>
+      <div class="language">
+        <button id="lang" type="button" aria-expanded="false" aria-controls="languages" aria-label="Выбрать язык" data-aria="choose">
+          <span id="lang-code">RU</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>
+        </button>
+        <div id="languages" hidden>
+          <div class="language-filter">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5"/></svg>
+            <input id="find-language" dir="auto" type="search" autocomplete="off" spellcheck="false" data-aria="findLanguage" placeholder="Поиск языка">
+            <span id="match-count"></span>
+          </div>
+          <div id="language-list"></div>
+          <p id="no-language" hidden data-i18n="noLanguage"></p>
+        </div>
+      </div>
       <button id="theme" aria-label="Светлая тема" data-aria="theme" aria-pressed="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></g>
@@ -59,7 +70,7 @@
     <div class="stage">
       <div class="model-box" data-hint="Потяните, чтобы повернуть">
         <div class="sparkles" aria-hidden="true"></div>
-        <img src="assets/still.png?v=crt2" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
+        <img src="assets/still.png?v=arcade3" alt="Пиксельный кот на мониторе" data-alt="alt" class="still" role="button" tabindex="0" aria-haspopup="dialog" data-aria="edit">
         <canvas id="model" tabindex="-1" role="button" aria-label="Погладить кота. Нажмите на экран, чтобы написать код. Для поворота используйте стрелки." data-aria="scene"></canvas>
         <div id="speech" aria-hidden="true" hidden>
           <div class="bubble">
@@ -153,7 +164,7 @@
     </section>
   </main>
   <footer class="frame">
-    <a class="brand" href="#top"><img src="source/logo.webp?v=crt2" width="104" height="50" alt="drain"></a>
+    <a class="brand" href="#top"><img src="source/logo.svg?v=arcade3" width="104" height="50" alt="drain"></a>
     <a data-link="github" target="_blank" rel="noopener">GitHub</a>
     <a data-link="telegram" target="_blank" rel="noopener" hidden>Telegram</a>
     <a href="#top"><span data-i18n="top">Наверх</span> <svg class="icon up"><use href="#arrow"/></svg></a>
@@ -166,19 +177,24 @@
         <button id="leave" data-aria="close" aria-label="Закрыть" autofocus><svg class="icon"><use href="#cross"/></svg></button>
       </header>
       <div class="toolbar">
-        <select id="example" data-aria="examples" aria-label="Примеры">
-          <option value="heart" data-i18n="heart">Сердце</option>
-          <option value="cat" data-i18n="cat">Кот</option>
-          <option value="rainbow" data-i18n="rainbow">Радуга</option>
-        </select>
+        <div class="picker">
+          <button id="programming" type="button" aria-expanded="false" aria-controls="program-options" data-aria="programming"><b class="badge">JS</b><span>JavaScript</span></button>
+          <div class="choices" id="program-options" hidden></div>
+        </div>
+        <div class="picker">
+          <button id="example" type="button" aria-expanded="false" aria-controls="samples" data-aria="examples"><span data-i18n="heart">Сердце</span></button>
+          <div class="choices" id="samples" hidden></div>
+        </div>
         <button id="reset" data-i18n="reset">Сбросить</button>
         <button id="undo" data-i18n="undo" hidden>Отменить</button>
         <label><input id="live" type="checkbox" checked><span data-i18n="live">Автозапуск</span></label>
-        <button id="run" title="Ctrl + Enter"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 0l11 7-11 7Z"/></svg><span data-i18n="run">Запустить</span></button>
+        <button id="run" title="Ctrl + Enter"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 0l11 7-11 7Z"/></svg><span>Запустить</span></button>
       </div>
       <div class="workspace">
         <div class="source" dir="ltr">
-          <div class="file"><b class="js-chip">JS</b>drain.js</div>
+          <div class="file"><b class="badge">JS</b><span id="filename">drain.js</span>
+            <button id="download-code" data-aria="saveCode" aria-label="Скачать код"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></button>
+          </div>
           <div class="paper">
             <div class="gutter" aria-hidden="true"></div>
             <textarea id="code" aria-label="JavaScript" aria-describedby="code-helper" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="40000"></textarea>
@@ -190,7 +206,7 @@
           <pre id="log" role="status" dir="auto"></pre>
         </div>
       </div>
-      <p id="code-helper" data-i18n="codeHelp"></p>
+      <p id="code-helper"></p>
     </div>
   </dialog>
   <dialog id="detail" aria-labelledby="dialog-title">

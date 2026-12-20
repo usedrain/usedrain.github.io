@@ -32,11 +32,29 @@ const rtl = new Set(["ar","fa","he","ur"]);
 const dictionaries=window.portfolioLanguages;
 const t = key => dictionaries[root.lang][key];
 window.drainText = t;
+const languagePanel=$("#languages"), list=$("#language-list"), search=$("#find-language");
+const normalize=value=>value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const names=locale=>{
+  try{return new Intl.DisplayNames([locale],{type:"language"});}catch{return null;}
+};
+const english=names("en");
 for (const [code,dict] of Object.entries(dictionaries)) {
-  const option = new Option(dict.language,code);
-  option.lang = code;
-  option.dir = "auto";
-  lang.add(option);
+  const button = document.createElement("button");
+  button.type="button";
+  button.dataset.language=code;
+  const badge=document.createElement("small");
+  badge.textContent=code.toUpperCase();
+  const title=document.createElement("span");
+  title.dir="auto";
+  title.lang=code;
+  title.textContent=dict.language;
+  button.append(badge,title);
+  button.onclick=()=>{
+    setLanguage(code);
+    savePreference("lang",code);
+    toggleLanguages(false,true);
+  };
+  list.append(button);
 }
 function setLanguage(code) {
   if(!Object.prototype.hasOwnProperty.call(dictionaries,code))code="ru";
@@ -44,7 +62,13 @@ function setLanguage(code) {
   root.dir=rtl.has(code)?"rtl":"ltr";
   document.title="drain - Portfolio";
   $('meta[name="description"]').content=t("meta");
-  lang.value=code;
+  search.placeholder=t("findLanguage");
+  const translated=names(code);
+  for(const item of list.children){
+    const value=item.dataset.language;
+    item.setAttribute("aria-current",String(value===code));
+    item.dataset.filter=normalize([value,dictionaries[value].language,english?.of(value),translated?.of(value)].join(" "));
+  }
   $("#lang-code").textContent=code.toUpperCase();
   $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
   $$("[data-aria]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.aria)));
@@ -58,9 +82,44 @@ function showNav(open) {
   menu.setAttribute("aria-expanded", open);
   nav.classList.toggle("open", open);
 }
-lang.addEventListener("change",()=>{
-  setLanguage(lang.value);
-  savePreference("lang",root.lang);
+function filterLanguages(){
+  const query=normalize(search.value);
+  let count=0;
+  for(const item of list.children){
+    item.hidden=!item.dataset.filter.includes(query);
+    if(!item.hidden)count++;
+  }
+  $("#match-count").textContent=String(count).padStart(2,"0");
+  $("#no-language").hidden=count>0;
+  list.scrollTop=0;
+}
+function toggleLanguages(open,restore=false){
+  lang.setAttribute("aria-expanded",String(open));
+  languagePanel.hidden=!open;
+  if(open){
+    showNav(false);
+    search.value="";
+    filterLanguages();
+    const active=list.querySelector('[aria-current="true"]');
+    list.scrollTop=active.offsetTop-(list.clientHeight-active.clientHeight)/2;
+    if(!matchMedia("(pointer:coarse)").matches)search.focus({preventScroll:true});
+  }else if(restore)lang.focus({preventScroll:true});
+}
+lang.onclick=()=>toggleLanguages(languagePanel.hidden);
+search.oninput=filterLanguages;
+languagePanel.onkeydown=e=>{
+  const choices=[...list.querySelectorAll("button:not([hidden])")];
+  const index=choices.indexOf(e.target);
+  if(e.target===search&&e.key==="Enter"){e.preventDefault();choices[0]?.click();return;}
+  if(e.target===search&&e.key!=="ArrowDown")return;
+  const direction={ArrowDown:2,ArrowUp:-2,ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(!direction)return;
+  e.preventDefault();
+  const next=index<0?0:index+direction;
+  if(next<0)search.focus();else choices[Math.min(next,choices.length-1)]?.focus();
+};
+document.addEventListener("pointerdown",e=>{
+  if(!languagePanel.hidden&&!e.target.closest(".language"))toggleLanguages(false);
 });
 menu.onclick = () => showNav(!nav.classList.contains("open"));
 document.addEventListener("click", event => {
@@ -68,9 +127,11 @@ document.addEventListener("click", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
+  if(!languagePanel.hidden){event.preventDefault();toggleLanguages(false,true);}
   if (nav.classList.contains("open")) { showNav(false); menu.focus(); }
 });
 document.addEventListener("focusin", event => {
+  if(!languagePanel.hidden&&!event.target.closest(".language"))toggleLanguages(false);
   if (!event.target.closest("#menu,nav")) showNav(false);
 });
 menu.addEventListener("click", () => {

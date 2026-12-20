@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 105 50" shape-rendering="crispEdges">
+  <title>ДРЕЙН</title>
+  <defs>
+    <path id="wordmark" fill-rule="evenodd" d="
+      M15 14h12v23h2v7h-5v-3h-9v3h-5v-7h2v-6h1v-6h1v-6h1z
+      M19 20h3v17h-5v-5h1v-6h1z
+      M31 14h11v1h2v2h1v13h-1v2h-2v1h-6v8h-5z
+      M38 19h1v2h1v2h2v1h-2v2h-1v2h-1v-2h-1v-2h-2v-1h2v-2h1z
+      M47 14h13v6h-8v4h7v6h-7v5h8v6H47z
+      M62 14h5v14h1v-3h1v-3h1v-3h1v-3h1v-2h5v27h-5V28h-1v3h-1v3h-1v3h-1v3h-1v1h-5z
+      M64 6h4v2h4V6h4v4h-1v2H65v-2h-1z
+      M79 14h5v10h4V14h5v27h-5V30h-4v11h-5z"/>
+    <clipPath id="upper-face"><path d="M0 0h105v24H0z"/></clipPath>
+    <clipPath id="middle-face"><path d="M0 24h105v8H0z"/></clipPath>
+    <path id="orbit" d="
+      M31 2h3v1h-2v1h-2v2h-2v2h-2v2h-2v2h-3v-1h2V9h2V7h2V5h2V3h2z
+      M12 21h2v2h-2v2h-2v2H8v3H6v3H5v3H4v4h1v2h2v1h6v-1h6v-1h5v1h-4v2h-4v2h-4v1H5v-1H3v-1H2v-2H1v-6h1v-4h1v-2h1v-2h2v-3h2v-2h2v-2h2z
+      M82 12h4v-2h4V8h4V7h5v1h3v2h1v2h1v6h-1v3h-1v2h-1v2h-2v3h-2v2h-2v2h-2v-3h2v-2h1v-2h2v-3h1v-3h1v-4h-1v-2h-2v-1h-6v1h-9z
+      M83 42h3v1h-2v2h-2v2h-2v1h-3v-1h2v-2h2v-2h2z"/>
+  </defs>
+  <use href="#orbit" fill="#ff86ac"/>
+  <path fill="#f3c4ff" d="M2 37h1v6h1v2h2v1H4v-1H3v-2H2zM3 33h1v4H3zm2-4h1v2H5zm2-3h1v2H7zm88-18h4v1h3v2h1v6h-1v-6h-1V9h-6zm6 12h1v3h-1zm-2 4h1v2h-1z"/>
+  <use href="#wordmark" fill="#2c2051" stroke="#2c2051" stroke-width="2" transform="translate(0 2)"/>
+  <use href="#wordmark" fill="#a287ed" stroke="#4b357c" stroke-width="2"/>
+  <use href="#wordmark" fill="#c8b3ff" clip-path="url(#middle-face)"/>
+  <use href="#wordmark" fill="#e1d6ff" clip-path="url(#upper-face)"/>
+  <path fill="#f6f5fb" d="M16 14h11v1H16zm15 0h11v1H32v4h-1zm16 0h13v1H48v4h-1zm15 0h5v1h-4v4h-1zm10 0h5v1h-5zm7 0h5v1h-4v4h-1zm9 0h5v1h-5zM64 6h4v1h-4zm8 0h4v1h-4z"/>
+  <path fill="#c8b3ff" d="M41 6h3v1h1v1h4V7h1V6h3v6h1v3h-1v1h-3v-1h-6v1h-3v-1h-1v-3h1z"/>
+  <path fill="#16121e" d="M42 7h1v1h2v1h4V8h2V7h1v6h1v1h-1v1H42v-1h-1v-1h1z"/>
+  <path fill="#ff86ac" d="M43 8h1v2h-1zm7 0h1v2h-1zm-4 5h2v1h-2z"/>
+  <path fill="#ffd371" d="M44 11h1v2h-1zm5 0h1v2h-1z"/>
+  <path fill="#f6f5fb" d="M41 14h2v1h-2zm10 0h2v1h-2z"/>
+</svg>

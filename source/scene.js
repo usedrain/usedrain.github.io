@@ -1,6 +1,6 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import mark from "./logo.webp";
+import mark from "./logo.svg";
 
 const mount = document.querySelector(".stage");
 const surface = document.querySelector("#model");
@@ -228,7 +228,7 @@ function start(){
     }else{
       // Keep the entire screen available for the wordmark.
       c.shadowColor="#a376ff";
-      c.shadowBlur=overScreen?26:9;
+      c.shadowBlur=overScreen?19:3;
       if(logo.naturalWidth)c.drawImage(logo,12,64,488,232);
     }
     c.shadowBlur=0;
