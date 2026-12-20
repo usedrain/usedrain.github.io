@@ -1,0 +1,12 @@
+// Offline copies for downloads from a file URL.
+if (location.protocol === "file:") {
+  const files = {
+  "ascii-cat.py": "# Draw an ASCII cat with a speech bubble containing your message.\n# Run: python ascii-cat.py\n#      python ascii-cat.py \"Hello, world!\"\n\nimport sys\nimport unicodedata\n\n\ndef display_width(text):\n    \"\"\"Approximate terminal width for Unicode text.\"\"\"\n    return sum(\n        0 if unicodedata.combining(char)\n        else 2 if unicodedata.east_asian_width(char) in (\"W\", \"F\")\n        else 1\n        for char in text\n    )\n\n\ndef main():\n    message = \" \".join(sys.argv[1:]) or \"meow!\"\n    message = \" \".join(message.split())\n    message = message or \"meow!\"\n    width = display_width(message) + 2\n\n    print(\" \" + \"_\" * width)\n    print(f\"< {message} >\")\n    print(\" \" + \"-\" * width)\n    print(\"    \\\\\")\n    print(\"     \\\\ /\\\\_/\\\\\")\n    print(r\"      ( o.o )\")\n    print(r\"       > ^ <\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "linecount.rs": "// Count lines, words, and Unicode characters in a UTF-8 file or stdin.\n// Build: rustc linecount.rs\n// Run:   ./linecount notes.txt\n//        ./linecount < notes.txt\n\nuse std::env;\nuse std::fs;\nuse std::io::{self, Read};\nuse std::process::ExitCode;\n\nfn run() -> io::Result<()> {\n    let mut args = env::args_os().skip(1);\n    let path = args.next();\n    if args.next().is_some() {\n        return Err(io::Error::new(\n            io::ErrorKind::InvalidInput,\n            \"usage: linecount [file|-]\",\n        ));\n    }\n\n    let text = match path {\n        Some(path) if path != \"-\" => fs::read_to_string(path)?,\n        _ => {\n            let mut input = String::new();\n            io::stdin().read_to_string(&mut input)?;\n            input\n        }\n    };\n\n    println!(\"Lines:      {}\", text.lines().count());\n    println!(\"Words:      {}\", text.split_whitespace().count());\n    println!(\"Characters: {}\", text.chars().count());\n    Ok(())\n}\n\nfn main() -> ExitCode {\n    match run() {\n        Ok(()) => ExitCode::SUCCESS,\n        Err(error) => {\n            eprintln!(\"linecount: {error}\");\n            ExitCode::FAILURE\n        }\n    }\n}\n"
+};
+  for (const [file, text] of Object.entries(files)) {
+    const link = document.querySelector('a[href="examples/' + file + '"]');
+    link.download = file;
+    link.href = URL.createObjectURL(new Blob([text], {type: "text/plain;charset=utf-8"}));
+  }
+}
